@@ -239,7 +239,10 @@ function renderProfile(data) {
   const p = data.profile;
   setText("nav-name", p.name);
   setText("hero-role", p.role);
-  setText("hero-name", p.name);
+  // Nome com a última palavra em destaque (cor da marca).
+  const partes = String(p.name || "").trim().split(/\s+/);
+  const ultimo = partes.pop() || "";
+  byId("hero-name").replaceChildren(document.createTextNode(partes.length ? `${partes.join(" ")} ` : ""), el("span", "acento", ultimo));
   setText("hero-tagline", p.tagline);
   setText("hero-location", p.location);
   setText("hero-initials", p.initials);
@@ -598,6 +601,42 @@ function trackVisit() {
   setDoc(doc(db, "stats", `d-${dia}`), { count: increment(1) }, { merge: true }).catch(() => {});
 }
 
+/* ---------------------------------------------------------
+   Cursos: a ponte entre o currículo e o portal de aulas
+   --------------------------------------------------------- */
+function renderCourses(data) {
+  const c = data.courses;
+  const secao = byId("cursos");
+  const local = ["localhost", "127.0.0.1"].includes(location.hostname);
+  // Enquanto o portal não tem endereço público, a seção só aparece na máquina do dono.
+  const base = linkSeguro(c && c.url) || (local && c ? c.localUrl || "" : "");
+  const botaoTopo = byId("hero-cursos");
+  if (!c || !base || !(c.items || []).length) {
+    if (secao) secao.hidden = true;
+    if (botaoTopo) botaoTopo.hidden = true;
+    return;
+  }
+  const destino = (extra = "") => `${base}${base.includes("?") ? "&" : "?"}utm_source=curriculo&utm_medium=site&utm_campaign=cursos${extra}`;
+  setText("courses-heading", c.heading);
+  setText("courses-intro", c.intro);
+  const lista = byId("courses-list");
+  lista.replaceChildren();
+  c.items.forEach((item, i) => {
+    const li = el("li");
+    const a = el("a", "passo");
+    a.href = destino(`&curso=${encodeURIComponent(item.id)}`);
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.append(el("span", "passo-num", String(i + 1).padStart(2, "0")), el("span", "passo-titulo", item.title), el("span", "passo-texto", item.text));
+    li.appendChild(a);
+    lista.appendChild(li);
+  });
+  byId("courses-link").href = destino("#cursos");
+  byId("courses-free").href = destino("#lista");
+  if (botaoTopo) botaoTopo.href = destino("#cursos");
+  secao.hidden = false;
+}
+
 async function init() {
   let data;
   try {
@@ -611,6 +650,7 @@ async function init() {
   renderProfile(data);
   renderHud(data);
   renderRoles(data);
+  renderCourses(data);
   renderTimeline(data);
   renderImpact(data);
   renderCompetitions(data);

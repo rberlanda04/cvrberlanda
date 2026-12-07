@@ -27,7 +27,7 @@
   <link rel="icon" href="assets/logos/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <script>
     // Aplica o tema antes da primeira pintura da página, pra não piscar.
@@ -46,6 +46,7 @@
         <span class="brand-name" id="nav-name">Rogerio H. Berlanda</span>
       </a>
       <nav class="nav-links" aria-label="Seções">
+        <a href="#cursos">Cursos</a>
         <a href="#projetos">Projetos</a>
         <a href="#impacto">Impacto</a>
         <a href="#competicoes">Olimpíadas</a>
@@ -69,14 +70,16 @@
     <section class="hero" id="topo">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow" id="hero-role">Professor & Consultor em Tecnologias Educacionais</p>
+          <p class="hero-oi"><span aria-hidden="true">👋</span> Olá! Que bom ter você aqui. Eu sou</p>
           <h1 id="hero-name">Rogerio H. Berlanda</h1>
+          <p class="eyebrow" id="hero-role">Professor & Consultor em Tecnologias Educacionais</p>
           <p class="hero-tagline" id="hero-tagline"></p>
           <ul class="focus-list" id="hero-focus" aria-label="Áreas de atuação"></ul>
           <div class="hero-actions">
-            <a href="#contato" class="btn btn-primary">Falar comigo</a>
-            <ul class="social-list" id="hero-social" aria-label="Redes e e-mail"></ul>
+            <a class="btn btn-primary" id="hero-cursos" target="_blank" rel="noopener">Ver meus cursos <span aria-hidden="true">→</span></a>
+            <a href="#contato" class="btn btn-ghost">Falar comigo</a>
           </div>
+          <ul class="social-list" id="hero-social" aria-label="Redes e e-mail"></ul>
           <p class="hero-location" id="hero-location"></p>
         </div>
         <div class="hero-avatar" aria-hidden="true" id="hero-avatar">
@@ -93,6 +96,19 @@
       <div class="container">
         <h2 class="section-title" id="roles-heading">Onde atuo</h2>
         <ul class="roles-grid" id="roles-grid"></ul>
+      </div>
+    </section>
+
+    <!-- CURSOS: a ponte para o portal de aulas (some se o portal não tiver endereço) -->
+    <section class="section section-tint" id="cursos" aria-labelledby="courses-heading" hidden>
+      <div class="container">
+        <h2 class="section-title" id="courses-heading">Aprenda comigo</h2>
+        <p class="section-intro" id="courses-intro"></p>
+        <ol class="passos" id="courses-list"></ol>
+        <div class="courses-actions">
+          <a class="btn btn-primary" id="courses-free" target="_blank" rel="noopener">Assistir à aula gratuita</a>
+          <a class="link-arrow" id="courses-link" target="_blank" rel="noopener">Ver todos os cursos</a>
+        </div>
       </div>
     </section>
 
@@ -161,11 +177,11 @@
     </section>
 
     <!-- CONTATO -->
-    <section class="section" id="contato" aria-labelledby="contact-heading">
+    <section class="section section-tint" id="contato" aria-labelledby="contact-heading">
       <div class="container contact-layout">
         <div>
           <h2 class="section-title" id="contact-heading">Vamos conversar?</h2>
-          <p class="section-intro">Escreva aqui ou use um dos canais abaixo. Respondo por e-mail.</p>
+          <p class="section-intro">Tem um projeto, uma dúvida ou quer levar tecnologia para a sua escola? Escreva aqui ou use um dos canais abaixo. Eu respondo por e-mail.</p>
           <ul class="social-list social-list-lg" id="contact-icons" aria-label="Canais de contato"></ul>
         </div>
 

@@ -15,3 +15,5 @@ Thumbs.db
 segredos/
 client_secret*.json
 *-firebase-adminsdk-*.json
+
+.env*

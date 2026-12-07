@@ -818,5 +818,38 @@
   },
   "contact": {
     "heading": "Vamos conversar?"
+  },
+  "courses": {
+    "heading": "Aprenda comigo",
+    "intro": "No Izicode Dev eu ensino desenvolvimento com os aplicativos desta página. Aulas online ao vivo, todas as quintas, das 19h30 às 21h. Cada curso termina com algo seu publicado.",
+    "url": "",
+    "localUrl": "http://localhost:8090/",
+    "items": [
+      {
+        "id": "primeiro-site",
+        "title": "Primeiro site no ar",
+        "text": "Para quem nunca programou."
+      },
+      {
+        "id": "ia-educadores",
+        "title": "IA para educadores",
+        "text": "Planejar e criar com IA, sem código."
+      },
+      {
+        "id": "react",
+        "title": "Front-end com React",
+        "text": "De um site simples a uma aplicação."
+      },
+      {
+        "id": "firebase",
+        "title": "Produto com Firebase",
+        "text": "Login, dados, pagamento e testes."
+      },
+      {
+        "id": "ia-visao",
+        "title": "IA e visão computacional",
+        "text": "Um modelo rodando no navegador."
+      }
+    ]
   }
 }
