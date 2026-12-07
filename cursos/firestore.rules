@@ -1,0 +1,50 @@
+rules_version = '2';
+// Izicode Dev
+//  - leads: qualquer pessoa se inscreve na lista de espera; só o professor lê.
+//  - turmas: o professor cria e edita; lê quem está matriculado naquela turma.
+//  - matriculas: o professor cria e apaga; cada aluno lê só as próprias.
+//    O id da matrícula é "<id da turma>__<e-mail do aluno>".
+//
+// ANTES DE PUBLICAR: troque o e-mail abaixo pelo da conta Google do professor
+// (o mesmo de professorEmail em public/js/config.js).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function logado() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function professor() {
+      return logado() && request.auth.token.email == 'TROQUE-PELO-EMAIL-DO-PROFESSOR@exemplo.com';
+    }
+    function matriculado(turma) {
+      return logado() && exists(/databases/$(database)/documents/matriculas/$(turma + '__' + request.auth.token.email));
+    }
+
+    match /leads/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['nome', 'email', 'whatsapp', 'curso', 'origem', 'aceite', 'criadoEm'])
+        && request.resource.data.nome is string && request.resource.data.nome.size() >= 2 && request.resource.data.nome.size() <= 80
+        && request.resource.data.email is string && request.resource.data.email.size() <= 120
+        && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]{2,}$')
+        && request.resource.data.whatsapp is string && request.resource.data.whatsapp.size() <= 13
+        && request.resource.data.curso is string && request.resource.data.curso.size() <= 40
+        && request.resource.data.origem is map && request.resource.data.origem.size() <= 5
+        && request.resource.data.aceite == true
+        && request.resource.data.criadoEm == request.time;
+      allow read, delete: if professor();
+      allow update: if false;
+    }
+
+    match /turmas/{turma} {
+      allow get: if professor() || matriculado(turma);
+      allow list, write: if professor();
+    }
+
+    match /matriculas/{id} {
+      allow read: if professor() || (logado() && resource.data.email == request.auth.token.email);
+      allow write: if professor();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

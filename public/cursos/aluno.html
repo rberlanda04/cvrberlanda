@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Área do aluno · Izicode Dev</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1E6B46">
+  <link rel="icon" href="/cursos/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/cursos/css/site.css">
+</head>
+<body class="app aluno">
+  <header class="topo">
+    <div class="caixa topo-linha">
+      <a class="marca" href="/cursos/" aria-label="Izicode Dev, início"><span class="marca-izi">IZI</span><span class="marca-dev">&lt;/DEV&gt;</span></a>
+      <div class="app-usuario" id="usuario" hidden>
+        <span id="usuario-nome"></span>
+        <a class="botao botao-pequeno botao-linha" href="/cursos/painel.html" id="ir-painel" hidden>Painel</a>
+        <button class="botao botao-pequeno botao-linha" type="button" id="sair">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="caixa app-corpo" id="conteudo">
+    <!-- Entrada -->
+    <section class="acolhida" id="tela-entrada" hidden>
+      <p class="ola"><span aria-hidden="true">👋</span> Que bom ver você</p>
+      <h1>Sua sala de aula fica aqui</h1>
+      <p>Entre com o mesmo e-mail que você usou na matrícula. É rápido e não precisa criar senha.</p>
+      <ul class="acolhida-lista">
+        <li><b>Aula ao vivo</b> toda quinta, direto nesta página.</li>
+        <li><b>Gravações</b> para rever quando quiser.</li>
+        <li><b>Material e tarefa</b> de cada aula, no mesmo lugar.</li>
+      </ul>
+      <button class="botao botao-cheio" type="button" id="entrar">Entrar com Google</button>
+      <p class="aviso" id="entrada-aviso" hidden></p>
+    </section>
+
+    <!-- Sem matrícula -->
+    <section class="acolhida" id="tela-sem-turma" hidden>
+      <p class="ola">Quase lá</p>
+      <h1>Ainda não achamos sua matrícula</h1>
+      <p>Você entrou com <b id="sem-turma-email"></b>, e esse e-mail não está em nenhuma turma. Calma, costuma ser um destes casos:</p>
+      <ul class="acolhida-lista">
+        <li><b>Outro e-mail?</b> Saia e entre com o e-mail que você usou na matrícula.</li>
+        <li><b>Acabou de se matricular?</b> O professor libera o acesso manualmente; pode levar algumas horas.</li>
+      </ul>
+      <div class="acoes">
+        <button class="botao" type="button" id="trocar-conta">Entrar com outro e-mail</button>
+        <a class="botao botao-linha" id="sem-turma-ajuda" target="_blank" rel="noopener" hidden>Pedir ajuda</a>
+      </div>
+    </section>
+
+    <!-- Sala -->
+    <section id="tela-sala" hidden>
+      <div class="boas-vindas">
+        <div>
+          <h1 id="sala-ola"></h1>
+          <p id="sala-turma"></p>
+        </div>
+        <select id="sala-escolha" aria-label="Trocar de turma" hidden></select>
+      </div>
+
+      <!-- O que vem agora -->
+      <div class="proxima" id="proxima">
+        <div>
+          <p class="proxima-rotulo" id="proxima-rotulo"></p>
+          <p class="proxima-titulo" id="proxima-titulo"></p>
+          <p class="proxima-quando" id="proxima-quando"></p>
+        </div>
+        <button class="botao" type="button" id="proxima-botao"></button>
+      </div>
+
+      <div class="sala">
+        <div>
+          <div class="tela" id="tela-video"></div>
+          <div class="agora">
+            <span class="selo-vivo" id="aula-vivo" hidden><span class="ponto" aria-hidden="true"></span> ao vivo agora</span>
+            <h2 id="aula-titulo"></h2>
+          </div>
+          <p class="abertura-nota" id="aula-quando"></p>
+
+          <label class="feito" id="marcar-assistida" hidden>
+            <input type="checkbox" id="check-assistida">
+            <span>Já assisti a esta aula</span>
+          </label>
+
+          <div class="blocos">
+            <div class="cartao bloco" id="bloco-tarefa" hidden>
+              <h3>Tarefa da semana</h3>
+              <p id="aula-tarefa"></p>
+              <label class="feito"><input type="checkbox" id="check-tarefa"><span>Já fiz a tarefa</span></label>
+            </div>
+            <div class="cartao bloco" id="bloco-material" hidden>
+              <h3>Material</h3>
+              <p>Slides e apostila desta aula.</p>
+              <a class="botao botao-pequeno botao-linha" id="aula-material" target="_blank" rel="noopener">Abrir o material</a>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="cartao">
+            <h2>Seu caminho</h2>
+            <div class="progresso" aria-hidden="true"><i id="progresso-barra"></i></div>
+            <p class="progresso-texto" id="progresso-texto"></p>
+            <ol class="aulas" id="lista-aulas"></ol>
+          </div>
+          <div class="cartao ajuda" id="ajuda" hidden>
+            <h3>Precisa de ajuda?</h3>
+            <p>Travou em algo ou perdeu uma aula? Fale com a gente.</p>
+            <div class="acoes" id="ajuda-links"></div>
+          </div>
+        </aside>
+      </div>
+      <p class="nota-rodape">O que você marca como feito fica guardado neste navegador.</p>
+    </section>
+  </main>
+
+  <script type="module" src="/cursos/js/aluno.js"></script>
+</body>
+</html>

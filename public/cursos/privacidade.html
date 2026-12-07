@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de privacidade · Izicode Dev</title>
+  <meta name="theme-color" content="#1E6B46">
+  <link rel="icon" href="/cursos/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/cursos/css/site.css">
+</head>
+<body class="pagina">
+  <header class="topo">
+    <div class="caixa topo-linha">
+      <a class="marca" href="/cursos/" aria-label="Izicode Dev, início"><span class="marca-izi">IZI</span><span class="marca-dev">&lt;/DEV&gt;</span></a>
+      <a class="botao botao-pequeno" href="/cursos/#lista" style="margin-left: auto">Aula gratuita</a>
+    </div>
+  </header>
+  <main class="texto-longo">
+    <div class="caixa caixa-estreita">
+      <p class="rotulo">&lt;privacidade&gt;</p>
+      <h1>Política de privacidade</h1>
+      <p>Esta página explica, em linguagem direta, o que o Izicode Dev faz com os dados de quem entra na lista de espera.</p>
+
+      <h2>Quais dados coletamos</h2>
+      <ul>
+        <li>Os que você escreve no formulário: nome, e-mail, WhatsApp (se informar) e o curso de interesse.</li>
+        <li>De qual campanha você veio, quando o endereço da página traz essa informação.</li>
+        <li>Se você aceitar os cookies de medição: dados de navegação usados para medir as campanhas.</li>
+      </ul>
+
+      <h2>Para que usamos</h2>
+      <ul>
+        <li>Enviar o convite da aula gratuita e avisar quando uma turma abrir.</li>
+        <li>Entender qual curso tem mais procura, para decidir qual turma abrir primeiro.</li>
+        <li>Medir o resultado das campanhas.</li>
+      </ul>
+      <p>Usamos esses dados com base no seu consentimento, dado ao marcar o aceite no formulário. Não vendemos seus dados.</p>
+
+      <h2>Com quem compartilhamos</h2>
+      <p>Os dados ficam em serviços contratados para operar o site e a comunicação, como hospedagem e banco de dados, envio de e-mail e WhatsApp. Se você aceitar os cookies de medição, a Meta (Facebook e Instagram) recebe dados de navegação desta página.</p>
+
+      <h2>Por quanto tempo guardamos</h2>
+      <p>Enquanto você quiser receber os avisos. Ao pedir para sair, seus dados da lista são apagados.</p>
+
+      <h2>Seus direitos</h2>
+      <p>Você pode pedir, a qualquer momento, para ver, corrigir ou apagar seus dados, e para parar de receber mensagens. Todo e-mail e toda mensagem trazem a opção de sair.</p>
+
+      <h2>Contato</h2>
+      <p id="contato-privacidade">Para qualquer pedido sobre seus dados, responda a uma das nossas mensagens.</p>
+
+      <p><a href="/cursos/">Voltar para o início</a></p>
+    </div>
+  </main>
+  <script type="module">
+    import { CONFIG } from "/cursos/js/config.js";
+    if (CONFIG.email) {
+      const p = document.getElementById("contato-privacidade");
+      p.textContent = "Para qualquer pedido sobre seus dados, escreva para ";
+      const a = document.createElement("a");
+      a.href = `mailto:${CONFIG.email}`;
+      a.textContent = CONFIG.email;
+      p.append(a, ".");
+    }
+  </script>
+</body>
+</html>

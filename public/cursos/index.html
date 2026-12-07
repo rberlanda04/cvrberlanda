@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Izicode Dev · Aprenda a programar publicando de verdade</title>
+  <meta name="description" content="Aulas online ao vivo de desenvolvimento, ensinadas com aplicativos que estão no ar. Cinco cursos, do primeiro site à inteligência artificial. Entre na lista de espera e assista à aula gratuita.">
+  <meta property="og:title" content="Izicode Dev · Aprenda a programar publicando de verdade">
+  <meta property="og:description" content="Aulas online ao vivo, ensinadas com aplicativos que estão no ar. Do primeiro site à inteligência artificial.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.rberlanda.com.br/cursos/assets/og.png">
+  <meta name="theme-color" content="#1E6B46">
+  <link rel="icon" href="/cursos/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/cursos/css/site.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo" id="topo">
+    <div class="caixa topo-linha">
+      <a class="marca" href="#conteudo" aria-label="Izicode Dev, início">
+        <span class="marca-izi">IZI</span><span class="marca-dev">&lt;/DEV&gt;</span>
+      </a>
+      <nav class="menu" aria-label="Seções">
+        <a href="#cursos">Cursos</a>
+        <a href="#como">Como funciona</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#professor">Professor</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <a class="botao botao-pequeno botao-linha" href="/cursos/aluno.html">Área do aluno</a>
+      <a class="botao botao-pequeno" href="#lista">Aula gratuita</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ================= Abertura ================= -->
+    <section class="abertura">
+      <div class="caixa abertura-grade">
+        <div>
+          <p class="sinal"><span class="ponto" aria-hidden="true"></span> <span id="sinal-horario">aulas online ao vivo</span></p>
+          <h1>Aprenda a programar <span class="grifo">publicando</span> de verdade.</h1>
+          <p class="abertura-texto">Cinco cursos, do primeiro site à inteligência artificial, ensinados com aplicativos que estão no ar. Você termina cada um com algo seu publicado.</p>
+          <div class="acoes">
+            <a class="botao" href="#lista">Quero a aula gratuita</a>
+            <a class="botao botao-linha" href="#cursos">Ver os cursos</a>
+          </div>
+          <p class="abertura-nota" id="abertura-nota"></p>
+        </div>
+
+        <nav class="abertura-cursos" id="abertura-cursos" aria-label="Os cinco cursos"></nav>
+      </div>
+
+      <div class="caixa faixa" aria-label="Aplicativos usados nas aulas">
+        <span class="faixa-titulo">Ensinado com aplicativos que estão no ar</span>
+        <ul class="faixa-lista" id="faixa-projetos"></ul>
+      </div>
+    </section>
+
+    <!-- ================= Ponto de partida ================= -->
+    <section class="secao" id="partida">
+      <div class="caixa">
+        <h2>Por onde você começa?</h2>
+        <p class="secao-texto">Escolha a frase que mais parece com você. A gente indica o curso.</p>
+        <div class="perfis" id="perfis" role="group" aria-label="Eu…"></div>
+        <div class="indicacao" id="indicacao" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
+    <!-- ================= Cursos ================= -->
+    <section class="secao secao-verde" id="cursos">
+      <div class="caixa">
+        <h2>Cinco cursos. Cada um termina com algo publicado.</h2>
+        <p class="secao-texto" id="cursos-texto">Seis aulas de 90 minutos, ao vivo, uma por semana. Toque em um curso para ver as aulas.</p>
+        <ul class="cursos" id="lista-cursos"></ul>
+      </div>
+    </section>
+
+    <!-- ================= Como funciona ================= -->
+    <section class="secao" id="como">
+      <div class="caixa">
+        <h2>Toda aula tem 90 minutos, sempre na mesma ordem</h2>
+        <ol class="trilho">
+          <li style="--t: 10"><span class="trilho-tempo">10 min</span><h3>O caso</h3><p>O problema de um aplicativo real que motiva a aula.</p></li>
+          <li style="--t: 25"><span class="trilho-tempo">25 min</span><h3>Conceito</h3><p>A ferramenta explicada com o código do projeto.</p></li>
+          <li style="--t: 40"><span class="trilho-tempo">40 min</span><h3>Mão na massa</h3><p>Todo mundo programa junto, ao vivo.</p></li>
+          <li style="--t: 15"><span class="trilho-tempo">15 min</span><h3>Fechamento</h3><p>Dúvidas e a tarefa da semana.</p></li>
+        </ol>
+        <ul class="inclui">
+          <li><b>Apostila do curso</b> com as seis aulas, exercícios e glossário.</li>
+          <li><b>Tarefa a cada semana</b>, para chegar ao projeto final aos poucos.</li>
+          <li><b>Projeto final seu</b>, avaliado por critérios que você conhece desde o início.</li>
+          <li id="inclui-gravacoes" hidden></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Projetos ================= -->
+    <section class="secao secao-verde" id="projetos">
+      <div class="caixa">
+        <h2>Nada de exemplo de brinquedo</h2>
+        <p class="secao-texto">Cada aula parte de um problema resolvido em um destes aplicativos. Abra, use, e depois veja como foi feito.</p>
+        <ul class="projetos" id="lista-projetos"></ul>
+      </div>
+    </section>
+
+    <!-- ================= Professor ================= -->
+    <section class="secao" id="professor">
+      <div class="caixa professor">
+        <div class="professor-selo" aria-hidden="true"><span>13+</span><small>anos em sala de aula</small></div>
+        <div>
+          <h2 id="professor-nome"></h2>
+          <p class="secao-texto" id="professor-texto"></p>
+          <a class="link-seta" id="professor-link" target="_blank" rel="noopener">Ver o currículo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Lista de espera ================= -->
+    <section class="secao secao-verde" id="lista">
+      <div class="caixa lista-grade">
+        <div>
+          <h2>Comece pela aula gratuita</h2>
+          <p class="secao-texto">Em uma aula ao vivo, você conhece os aplicativos, as ferramentas e os cinco cursos, e descobre por onde começar. Quem está na lista recebe o convite e sabe primeiro quando cada turma abre.</p>
+          <dl class="ficha">
+            <div><dt>Aulas dos cursos</dt><dd id="aula-horario"></dd></div>
+            <div><dt>Aula gratuita</dt><dd id="aula-titulo"></dd></div>
+            <div><dt>Quando</dt><dd id="aula-data"></dd></div>
+                        <div><dt>Onde</dt><dd id="aula-onde"></dd></div>
+          </dl>
+        </div>
+
+        <form class="formulario" id="form-lista" novalidate>
+          <h3>Entrar na lista de espera</h3>
+          <div class="campo">
+            <label for="f-nome">Seu nome</label>
+            <input id="f-nome" name="nome" type="text" autocomplete="name" required maxlength="80">
+          </div>
+          <div class="campo">
+            <label for="f-email">E-mail</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120">
+          </div>
+          <div class="campo">
+            <label for="f-whats">WhatsApp <span class="opcional">(opcional)</span></label>
+            <input id="f-whats" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" maxlength="20">
+          </div>
+          <div class="campo">
+            <label for="f-curso">Curso que mais interessa</label>
+            <select id="f-curso" name="curso" required></select>
+          </div>
+          <div class="campo campo-oculto" aria-hidden="true">
+            <label for="f-site">Não preencha este campo</label>
+            <input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <label class="aceite">
+            <input type="checkbox" name="aceite" id="f-aceite" required>
+            <span>Aceito receber o convite da aula e avisos das turmas por e-mail e WhatsApp, conforme a <a href="/cursos/privacidade.html" target="_blank" rel="noopener">política de privacidade</a>. Posso sair quando quiser.</span>
+          </label>
+          <p class="form-erro" id="form-erro" role="alert" hidden></p>
+          <button class="botao botao-cheio" type="submit" id="form-enviar">Quero meu convite</button>
+          <p class="form-nota">Sem custo. A lista não é uma compra.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= Dúvidas ================= -->
+    <section class="secao" id="duvidas">
+      <div class="caixa caixa-estreita">
+        <h2>Perguntas frequentes</h2>
+        <div class="duvidas" id="lista-duvidas"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="caixa rodape-linha">
+      <div>
+        <a class="marca" href="#conteudo" aria-label="Izicode Dev, início"><span class="marca-izi">IZI</span><span class="marca-dev">&lt;/DEV&gt;</span></a>
+        <p>Aprenda a programar publicando de verdade.</p>
+      </div>
+      <ul class="rodape-links" id="rodape-links">
+        <li><a href="/cursos/aluno.html">Área do aluno</a></li>
+        <li><a href="/cursos/privacidade.html">Política de privacidade</a></li>
+        <li><a href="https://izicode.com.br" target="_blank" rel="noopener">Izicode Edu</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Detalhe do curso -->
+  <dialog class="detalhe" id="detalhe" aria-labelledby="detalhe-nome">
+    <button class="detalhe-fechar" type="button" id="detalhe-fechar" aria-label="Fechar">×</button>
+    <p class="rotulo" id="detalhe-numero"></p>
+    <h3 id="detalhe-nome"></h3>
+    <p class="detalhe-para" id="detalhe-para"></p>
+    <p class="detalhe-turma" id="detalhe-turma" hidden></p>
+    <h4>As seis aulas</h4>
+    <ol class="detalhe-aulas" id="detalhe-aulas"></ol>
+    <h4>Projeto final</h4>
+    <p id="detalhe-projeto"></p>
+    <h4>Ferramentas</h4>
+    <ul class="etiquetas" id="detalhe-ferramentas"></ul>
+    <div class="detalhe-acoes">
+      <a class="botao" id="detalhe-comprar" target="_blank" rel="noopener" hidden>Garantir minha vaga</a>
+      <button class="botao" type="button" id="detalhe-lista">Entrar na lista deste curso</button>
+    </div>
+  </dialog>
+
+  <!-- Aviso de cookies (só aparece se houver Pixel configurado) -->
+  <div class="cookies" id="cookies" hidden>
+    <p>Usamos cookies de medição para saber se as campanhas funcionam. Você escolhe.</p>
+    <div>
+      <button class="botao botao-pequeno" type="button" id="cookies-aceitar">Aceitar</button>
+      <button class="botao botao-pequeno botao-linha" type="button" id="cookies-recusar">Recusar</button>
+    </div>
+  </div>
+
+  <script type="module" src="/cursos/js/site.js"></script>
+</body>
+</html>

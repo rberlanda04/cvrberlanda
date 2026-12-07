@@ -1,0 +1,187 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Peças de campanha · Izicode Dev</title>
+<!-- Abra com ?p=feed1 … feed6, storyA … storyC ou og para ver uma peça só (é assim que os PNG são gerados).
+     Sem parâmetro, mostra todas em miniatura. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+  :root { --marinho: #14432d; --fundo: #0f3423; --claro: #1e6b46; --ciano: #8fd0ad; --amarelo: #d3e8db; --papel: #f6f9f7; --branco: #ffffff; --tinta: #111827; --suave: #a9c6d3; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #dfe6e1; font-family: "Plus Jakarta Sans", Arial, sans-serif; }
+  body.todas { display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; zoom: 0.3; }
+  body.uma .peca { display: none; }
+  body.uma .peca.ativa { display: flex; }
+  .peca { position: relative; display: flex; flex-direction: column; width: 1080px; height: 1350px; padding: 90px; overflow: hidden; background: var(--fundo); color: var(--branco);
+    background-image: radial-gradient(circle at 2px 2px, rgba(143,208,173,.18) 2px, transparent 0); background-size: 54px 54px; }
+  .story { height: 1920px; padding: 240px 90px 300px; }
+  .og { width: 1200px; height: 630px; padding: 64px 72px; }
+  .clara { background: var(--papel); color: var(--tinta); background-image: radial-gradient(circle at 2px 2px, rgba(11,34,48,.08) 2px, transparent 0); }
+  .amarela { background: var(--amarelo); color: var(--tinta); background-image: none; }
+  .marca { display: flex; align-items: baseline; gap: 12px; }
+  .marca b { font: 800 58px/1 "Plus Jakarta Sans", sans-serif; letter-spacing: .02em; }
+  .marca i { font: 600 42px/1 "JetBrains Mono", monospace; font-style: normal; color: var(--ciano); }
+  .clara .marca i, .amarela .marca i { color: #1e6b46; }
+  .sinal { display: flex; align-items: center; gap: 18px; font: 600 32px/1 "JetBrains Mono", monospace; color: var(--amarelo); }
+  .clara .sinal { color: #1e6b46; } .amarela .sinal { color: var(--tinta); }
+  .ponto { width: 26px; height: 26px; border-radius: 50%; background: var(--amarelo); box-shadow: 0 0 0 10px rgba(30,107,70,.15); }
+  .amarela .ponto { background: var(--tinta); box-shadow: 0 0 0 10px rgba(11,34,48,.15); }
+  .clara .ponto { background: #1e6b46; box-shadow: 0 0 0 10px rgba(30,107,70,.18); }
+  .topo { display: flex; justify-content: space-between; align-items: center; }
+  .meio { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 44px; }
+  h1 { font: 800 118px/1.02 "Plus Jakarta Sans", sans-serif; letter-spacing: -.02em; text-wrap: balance; }
+  h1.menor { font-size: 98px; }
+  h1 em { font-style: normal; color: var(--ciano); }
+  .clara h1 em { color: #1e6b46; }
+  .amarela h1 em { color: var(--tinta); text-decoration: underline; text-decoration-thickness: 10px; text-underline-offset: 12px; }
+  .apoio { font-size: 44px; line-height: 1.3; color: var(--suave); max-width: 880px; }
+  .clara .apoio { color: #55606b; } .amarela .apoio { color: var(--tinta); }
+  .pe { display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+  .botao { padding: 26px 48px; border-radius: 999px; background: var(--amarelo); color: var(--tinta); font: 700 40px/1 "Plus Jakarta Sans", sans-serif; white-space: nowrap; }
+  .amarela .botao { background: var(--tinta); color: var(--branco); }
+  .endereco { font: 600 32px/1.2 "JetBrains Mono", monospace; color: var(--suave); }
+  .clara .endereco { color: #55606b; } .amarela .endereco { color: var(--tinta); }
+  .janela { border-radius: 28px; background: var(--branco); color: var(--tinta); border: 4px solid var(--tinta); box-shadow: 16px 16px 0 var(--ciano); overflow: hidden; }
+  .clara .janela { box-shadow: 16px 16px 0 var(--amarelo); }
+  .barra { display: flex; align-items: center; gap: 18px; padding: 18px 24px; background: var(--tinta); color: var(--branco); font: 400 26px/1 "JetBrains Mono", monospace; }
+  .barra u { text-decoration: none; flex: 1; padding: 12px 22px; border-radius: 99px; background: var(--claro); }
+  .barra s { text-decoration: none; color: var(--amarelo); }
+  .corpo { padding: 36px 40px; font: 400 34px/1.7 "JetBrains Mono", monospace; color: #55606b; }
+  .corpo b { color: #1e6b46; font-weight: 600; }
+  .corpo .ok { color: #1e6b46; font-weight: 600; }
+  .lista { display: grid; gap: 18px; font-size: 42px; font-weight: 700; }
+  .lista li { list-style: none; display: flex; gap: 22px; align-items: baseline; }
+  .lista li span { font: 600 30px/1 "JetBrains Mono", monospace; color: var(--amarelo); }
+  .clara .lista li span { color: #1e6b46; }
+  .enquete { display: grid; gap: 22px; }
+  .enquete div { padding: 30px 40px; border-radius: 999px; border: 4px solid var(--branco); font: 700 44px/1.1 "Plus Jakarta Sans", sans-serif; }
+  .enquete div small { font-weight: 400; color: var(--suave); font-size: 44px; }
+  .og h1 { font-size: 76px; } .og .apoio { font-size: 30px; } .og .marca b { font-size: 44px; } .og .marca i { font-size: 32px; } .og .sinal { font-size: 22px; } .og .ponto { width: 18px; height: 18px; }
+</style>
+</head>
+<body class="todas">
+
+<section class="peca" id="feed1">
+  <div class="topo"><div class="marca"><b>IZI</b><i>&lt;/DEV&gt;</i></div><div class="sinal"><span class="ponto"></span>no ar</div></div>
+  <div class="meio">
+    <h1>Aprenda a programar <em>publicando</em> de verdade.</h1>
+    <p class="apoio">Aulas online ao vivo, ensinadas com aplicativos que estão no ar.</p>
+  </div>
+  <div class="pe"><span class="endereco">cinco cursos · do zero à IA</span><span class="botao">Aula gratuita</span></div>
+</section>
+
+<section class="peca amarela" id="feed2">
+  <div class="topo"><div class="marca"><b>IZI</b><i>&lt;/DEV&gt;</i></div><div class="sinal"><span class="ponto"></span>aula gratuita · ao vivo</div></div>
+  <div class="meio">
+    <h1 class="menor">Do problema ao aplicativo <em>no ar</em></h1>
+    <p class="apoio">Conheça os aplicativos, as ferramentas e os cinco cursos. Descubra por onde começar.</p>
+  </div>
+  <div class="pe"><span class="endereco">online · sem custo</span><span class="botao">Quero meu convite</span></div>
+</section>
+
+<section class="peca clara" id="feed3">
+  <div class="topo"><div class="marca"><b>IZI</b><i>&lt;/DEV&gt;</i></div><div class="sinal"><span class="ponto"></span>curso 01 · do zero</div></div>
+  <div class="meio">
+    <h1 class="menor">Nunca programou? Seu primeiro site <em>no ar</em> em seis aulas.</h1>
+    <div class="janela">
+      <div class="barra"><u>seunome.com.br</u><s>● no ar</s></div>
+      <div class="corpo"><b>&lt;h1&gt;</b>Olá, eu sou a Ana<b>&lt;/h1&gt;</b><br>$ publicar <span class="ok">✓ no ar</span></div>
+    </div>
+  </div>
+  <div class="pe"><span class="endereco">Primeiro site no ar</span><span class="botao">Lista de espera</span></div>
+</section>
+
+<section class="peca" id="feed4">
+  <div class="topo"><div class="marca"><b>IZI</b><i>&lt;/DEV&gt;</i></div><div class="sinal"><span class="ponto"></span>curso 02 · sem código</div></div>
+  <div class="meio">
+    <h1 class="menor">Professor, a IA pode planejar <em>com</em> você. Não <em>por</em> você.</h1>
+    <ul class="lista">
+      <li><span>01</span>Planos de aula revisados por você</li>
+      <li><span>02</span>Materiais e rubricas</li>
+      <li><span>03</span>Um miniaplicativo para a turma</li>
+    </ul>
+  </div>
+  <div class="pe"><span class="endereco">IA na prática para educadores</span><span class="botao">Lista de espera</span></div>
+</section>
+
+<section class="peca clara" id="feed5">
+  <div class="topo"><div class="marca"><b>IZI</b><i>&lt;/DEV&gt;</i></div><div class="sinal"><span class="ponto"></span>cursos 03 e 04</div></div>
+  <div class="meio">
+    <h1 class="menor">Do primeiro componente ao <em>produto</em> com pagamento.</h1>
+    <ul class="lista">
+      <li><span>03</span>Front-end moderno com React</li>
+      <li><span>04</span>Do app ao produto com Firebase</li>
+    </ul>
+    <p class="apoio">Estudos de caso: Q3 Orça e Beerlanda.</p>
+  </div>
+  <div class="pe"><span class="endereco">React · Firebase · PWA</span><span class="botao">Lista de espera</span></div>
+</section>
+
+<section class="peca" id="feed6">
+  <div class="topo"><div class="marca"><b>IZI</b><i>&lt;/DEV&gt;</i></div><div class="sinal"><span class="ponto"></span>curso 05 · avançado</div></div>
+  <div class="meio">
+    <h1 class="menor">Um modelo de IA que reconhece <em>gestos</em>, rodando no navegador.</h1>
+    <div class="janela">
+      <div class="barra"><u>gestos.web.app</u><s>● no ar</s></div>
+      <div class="corpo">gesto: <b>"joia"</b><br>confiança: <b>alta</b> <span class="ok">✓</span></div>
+    </div>
+  </div>
+  <div class="pe"><span class="endereco">IA e visão computacional</span><span class="botao">Lista de espera</span></div>
+</section>
+
+<section class="peca story" id="storyA">
+  <div class="topo"><div class="marca"><b>IZI</b><i>&lt;/DEV&gt;</i></div><div class="sinal"><span class="ponto"></span>no ar</div></div>
+  <div class="meio">
+    <h1>Qual é o seu ponto de <em>partida</em>?</h1>
+    <div class="enquete">
+      <div><small>Eu </small>nunca programei</div>
+      <div><small>Eu </small>dou aula</div>
+      <div><small>Eu </small>já fiz um site</div>
+      <div><small>Eu </small>já programo</div>
+    </div>
+    <p class="apoio">Responda na enquete. Tem um curso para cada começo.</p>
+  </div>
+</section>
+
+<section class="peca story amarela" id="storyB">
+  <div class="topo"><div class="marca"><b>IZI</b><i>&lt;/DEV&gt;</i></div><div class="sinal"><span class="ponto"></span>ao vivo · sem custo</div></div>
+  <div class="meio">
+    <p class="sinal">aula gratuita</p>
+    <h1>Do problema ao aplicativo <em>no ar</em></h1>
+    <p class="apoio">Uma aula para conhecer os aplicativos, as ferramentas e os cinco cursos.</p>
+  </div>
+  <div class="pe"><span class="botao">Toque no link e peça o convite</span></div>
+</section>
+
+<section class="peca story clara" id="storyC">
+  <div class="topo"><div class="marca"><b>IZI</b><i>&lt;/DEV&gt;</i></div><div class="sinal"><span class="ponto"></span>lista de espera</div></div>
+  <div class="meio">
+    <h1>Lista de espera <em>aberta</em>.</h1>
+    <ul class="lista">
+      <li><span>01</span>Primeiro site no ar</li>
+      <li><span>02</span>IA para educadores</li>
+      <li><span>03</span>React</li>
+      <li><span>04</span>Produto com Firebase</li>
+      <li><span>05</span>IA e visão computacional</li>
+    </ul>
+    <p class="apoio">Quem está na lista sabe primeiro quando a turma abre.</p>
+  </div>
+  <div class="pe"><span class="botao">Toque no link</span></div>
+</section>
+
+<section class="peca og" id="og">
+  <div class="topo"><div class="marca"><b>IZI</b><i>&lt;/DEV&gt;</i></div><div class="sinal"><span class="ponto"></span>ao vivo · quintas, 19h30 às 21h</div></div>
+  <div class="meio" style="gap: 20px">
+    <h1>Aprenda a programar <em>publicando</em> de verdade.</h1>
+    <p class="apoio">Cinco cursos, do primeiro site à inteligência artificial.</p>
+  </div>
+</section>
+
+<script>
+  const p = new URLSearchParams(location.search).get("p");
+  const alvo = p && document.getElementById(p);
+  if (alvo) { document.body.className = "uma"; alvo.classList.add("ativa"); }
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Izicode Dev">
+  <rect width="64" height="64" rx="14" fill="#062a3f"/>
+  <path d="M26 20 12 32l14 12M38 14 30 50" fill="none" stroke="#2fb6cf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="40" r="7" fill="#ffc53d"/>
+</svg>

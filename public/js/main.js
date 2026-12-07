@@ -614,6 +614,8 @@ function renderCourses(data) {
   if (!c || !base || !(c.items || []).length) {
     if (secao) secao.hidden = true;
     if (botaoTopo) botaoTopo.hidden = true;
+    // Sem a seção, o link "Cursos" do menu levaria a lugar nenhum.
+    document.querySelectorAll('.nav-links a[href="#cursos"]').forEach((a) => (a.hidden = true));
     return;
   }
   const destino = (extra = "") => `${base}${base.includes("?") ? "&" : "?"}utm_source=curriculo&utm_medium=site&utm_campaign=cursos${extra}`;
@@ -625,8 +627,6 @@ function renderCourses(data) {
     const li = el("li");
     const a = el("a", "passo");
     a.href = destino(`&curso=${encodeURIComponent(item.id)}`);
-    a.target = "_blank";
-    a.rel = "noopener";
     a.append(el("span", "passo-num", String(i + 1).padStart(2, "0")), el("span", "passo-titulo", item.title), el("span", "passo-texto", item.text));
     li.appendChild(a);
     lista.appendChild(li);

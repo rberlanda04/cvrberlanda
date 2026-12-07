@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel do professor · Izicode Dev</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1E6B46">
+  <link rel="icon" href="/cursos/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/cursos/css/site.css">
+</head>
+<body class="app">
+  <header class="topo">
+    <div class="caixa topo-linha">
+      <a class="marca" href="/cursos/" aria-label="Izicode Dev, início"><span class="marca-izi">IZI</span><span class="marca-dev">&lt;/DEV&gt;</span></a>
+      <div class="app-usuario" id="usuario" hidden>
+        <span id="usuario-nome"></span>
+        <a class="botao botao-pequeno botao-linha" href="/cursos/aluno.html">Ver como aluno</a>
+        <button class="botao botao-pequeno botao-linha" type="button" id="sair">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="caixa app-corpo">
+    <section class="entrada" id="tela-entrada" hidden>
+      <h1>Painel do professor</h1>
+      <p>Crie as turmas, cole o link do vídeo de cada aula e libere os alunos pelo e-mail da matrícula.</p>
+      <button class="botao" type="button" id="entrar">Entrar com Google</button>
+      <p class="aviso" id="entrada-aviso" hidden></p>
+    </section>
+
+    <section id="tela-painel" hidden>
+      <div class="abas" role="tablist">
+        <button class="aba" type="button" role="tab" aria-selected="true" data-aba="turmas">Turmas e aulas</button>
+        <button class="aba" type="button" role="tab" aria-selected="false" data-aba="alunos">Alunos</button>
+        <button class="aba" type="button" role="tab" aria-selected="false" data-aba="lista">Lista de espera</button>
+      </div>
+
+      <!-- Turmas e aulas -->
+      <div class="painel-grade" id="aba-turmas">
+        <aside class="cartao">
+          <h2>Turmas</h2>
+          <div class="lista-simples" id="lista-turmas"></div>
+          <div class="acoes-form"><button class="botao botao-pequeno" type="button" id="nova-turma">Nova turma</button></div>
+        </aside>
+        <form class="cartao" id="form-turma" hidden novalidate>
+          <h2 id="form-turma-titulo">Turma</h2>
+          <div class="duas">
+            <div class="campo"><label for="t-curso">Curso</label><select id="t-curso"></select></div>
+            <div class="campo"><label for="t-nome">Nome da turma</label><input id="t-nome" type="text" maxlength="100" required></div>
+          </div>
+          <div class="campo">
+            <label for="t-inicio">Primeira aula <span class="opcional">(preenche as seis datas, uma por semana)</span></label>
+            <input id="t-inicio" type="datetime-local">
+          </div>
+          <div id="linhas-aulas"></div>
+          <p class="form-erro" id="turma-erro" role="alert" hidden></p>
+          <div class="acoes-form">
+            <button class="botao" type="submit">Salvar turma</button>
+            <button class="botao botao-perigo" type="button" id="apagar-turma" hidden>Apagar turma</button>
+          </div>
+          <p class="form-nota" style="text-align:left">Vídeo: cole o link da transmissão ou da gravação (YouTube “não listado” ou Vimeo aparecem dentro da área do aluno; outros links viram um botão). O link só é entregue a quem está matriculado, mas quem o recebe consegue repassar: é o limite de um vídeo não listado.</p>
+        </form>
+      </div>
+
+      <!-- Alunos -->
+      <div class="painel-grade" id="aba-alunos" hidden>
+        <aside class="cartao">
+          <h2>Matricular</h2>
+          <form id="form-matricula" novalidate>
+            <div class="campo"><label for="m-turma">Turma</label><select id="m-turma"></select></div>
+            <div class="campo"><label for="m-nome">Nome</label><input id="m-nome" type="text" maxlength="80"></div>
+            <div class="campo"><label for="m-email">E-mail da conta Google do aluno</label><input id="m-email" type="email" maxlength="120" required></div>
+            <p class="form-erro" id="matricula-erro" role="alert" hidden></p>
+            <button class="botao botao-cheio" type="submit">Liberar acesso</button>
+          </form>
+        </aside>
+        <div class="cartao">
+          <h2 id="alunos-titulo">Alunos da turma</h2>
+          <div class="lista-simples" id="lista-alunos"></div>
+        </div>
+      </div>
+
+      <!-- Lista de espera -->
+      <div class="cartao" id="aba-lista" hidden>
+        <h2>Lista de espera</h2>
+        <ul class="resumo" id="resumo-lista"></ul>
+        <div class="rolagem">
+          <table class="tabela">
+            <thead><tr><th>Nome</th><th>E-mail</th><th>WhatsApp</th><th>Curso</th><th>Origem</th><th>Quando</th></tr></thead>
+            <tbody id="linhas-lista"></tbody>
+          </table>
+        </div>
+        <p class="vazio" id="lista-vazia" hidden>Ninguém na lista ainda.</p>
+        <div class="acoes-form"><button class="botao botao-pequeno botao-linha" type="button" id="baixar-lista">Baixar planilha (CSV)</button></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/cursos/js/painel.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Você está na lista · Izicode Dev</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1E6B46">
+  <link rel="icon" href="/cursos/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/cursos/css/site.css">
+</head>
+<body class="pagina">
+  <main class="obrigado">
+    <div class="caixa">
+      <p class="sinal"><span class="ponto" aria-hidden="true"></span> inscrição recebida</p>
+      <h1>Você está na lista.</h1>
+      <p id="obrigado-texto">Vamos avisar por e-mail quando a aula gratuita tiver data e quando a turma abrir.</p>
+      <div class="acoes" style="margin-top: 2rem">
+        <a class="botao" id="obrigado-grupo" target="_blank" rel="noopener" hidden>Entrar no grupo de avisos</a>
+        <a class="botao botao-linha" href="/cursos/#cursos">Ver os cursos de novo</a>
+      </div>
+    </div>
+  </main>
+  <div class="cookies" id="cookies" hidden>
+    <p>Usamos cookies de medição para saber se as campanhas funcionam. Você escolhe.</p>
+    <div>
+      <button class="botao botao-pequeno" type="button" id="cookies-aceitar">Aceitar</button>
+      <button class="botao botao-pequeno botao-linha" type="button" id="cookies-recusar">Recusar</button>
+    </div>
+  </div>
+  <script type="module">
+    import { CONFIG } from "/cursos/js/config.js";
+    import { iniciarMedicao, evento } from "/cursos/js/medir.js";
+
+    const id = new URLSearchParams(location.search).get("curso");
+    const curso = CONFIG.cursos.find((c) => c.id === id);
+    if (curso) {
+      document.getElementById("obrigado-texto").textContent =
+        `Anotamos seu interesse no curso “${curso.nome}”. Vamos avisar por e-mail quando a aula gratuita tiver data e quando a turma abrir.`;
+    }
+    const grupo = document.getElementById("obrigado-grupo");
+    if (/^https:\/\//.test(CONFIG.whatsappGrupo)) {
+      grupo.href = CONFIG.whatsappGrupo;
+      grupo.hidden = false;
+    }
+    iniciarMedicao();
+    evento("Lead", { content_name: curso ? curso.nome : "lista de espera" });
+  </script>
+</body>
+</html>

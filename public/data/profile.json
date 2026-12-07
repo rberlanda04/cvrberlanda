@@ -822,8 +822,8 @@
   "courses": {
     "heading": "Aprenda comigo",
     "intro": "No Izicode Dev eu ensino desenvolvimento com os aplicativos desta página. Aulas online ao vivo, todas as quintas, das 19h30 às 21h. Cada curso termina com algo seu publicado.",
-    "url": "",
-    "localUrl": "http://localhost:8090/",
+    "url": "/cursos/",
+    "localUrl": "/cursos/",
     "items": [
       {
         "id": "primeiro-site",
