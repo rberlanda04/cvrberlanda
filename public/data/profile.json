@@ -7,6 +7,15 @@
     "name": "Rogerio H. Berlanda",
     "role": "Professor & Consultor em Tecnologias Educacionais",
     "tagline": "Transformando a educação, através da tecnologia. Levando cultura maker, robótica e inovação para dentro da sala de aula.",
+    "focus": [
+      "Robótica",
+      "Cultura Maker",
+      "STEAM",
+      "BNCC",
+      "IA",
+      "Olimpíadas científicas"
+    ],
+    "teachingYears": "13+",
     "location": "Curitiba, PR — Brasil",
     "initials": "RB",
     "photo": "assets/logos/logo.png",
@@ -40,7 +49,7 @@
     ]
   },
   "currentRoles": {
-    "heading": "Onde estou trabalhando",
+    "heading": "Onde atuo",
     "items": [
       {
         "title": "Professor Mentor de Projetos",
@@ -62,8 +71,8 @@
     ]
   },
   "competitions": {
-    "heading": "Olimpíadas, competições e eventos",
-    "intro": "Projetos de estudantes mentorados em olimpíadas científicas, hackathons e eventos maker ao longo dos últimos anos.",
+    "heading": "Olimpíadas e eventos",
+    "intro": "Com estudantes mentorados, ano a ano.",
     "catalog": {
       "OBT": {
         "description": "Olimpíada Brasileira de Tecnologia",
@@ -71,11 +80,11 @@
       },
       "OBES": {
         "description": "Olimpíada Brasileira de Empreendedorismo Social",
-        "logo": "assets/logos/obes.jpg"
+        "logo": "assets/logos/obes-sem-fundo.png"
       },
       "OBA": {
         "description": "Olimpíada Brasileira de Astronomia e Astronáutica",
-        "logo": "assets/logos/oba.png"
+        "logo": "assets/logos/oba-sem-fundo.png"
       },
       "OBAFOG": {
         "description": "Olimpíada Brasileira de Foguetes",
@@ -87,7 +96,7 @@
       },
       "FMR": {
         "description": "Festival Marista de Robótica",
-        "logo": "assets/logos/fmr.jpg"
+        "logo": "assets/logos/fmr-sem-fundo.png"
       },
       "FCPUCPR": {
         "description": "Festival de Ciências PUCPR",
@@ -245,8 +254,8 @@
     ]
   },
   "techStack": {
-    "heading": "Tecnologias & Ferramentas",
-    "intro": "As ferramentas por trás dos projetos de sala de aula e dos projetos em desenvolvimento.",
+    "heading": "Ferramentas",
+    "intro": "",
     "groups": [
       {
         "title": "Hardware",
@@ -335,7 +344,7 @@
           },
           {
             "label": "Python",
-            "logo": "assets/logos/python.jpg"
+            "logo": "assets/logos/python-sem-fundo.png"
           },
           {
             "label": "Node.js",
@@ -359,7 +368,7 @@
           },
           {
             "label": "Firebase",
-            "logo": "assets/logos/tool-firebase.svg"
+            "logo": "assets/logos/tool-firebase-cor.svg"
           },
           {
             "label": "GitHub",
@@ -368,6 +377,46 @@
           {
             "label": "Vercel",
             "logo": "assets/logos/tool-vercel.svg"
+          },
+          {
+            "label": "Vite",
+            "logo": "assets/logos/tool-vite.svg"
+          },
+          {
+            "label": "React Router",
+            "logo": "assets/logos/tool-reactrouter.svg"
+          },
+          {
+            "label": "shadcn/ui",
+            "logo": "assets/logos/tool-shadcnui.svg"
+          },
+          {
+            "label": "Express",
+            "logo": "assets/logos/tool-express.svg"
+          },
+          {
+            "label": "Vitest",
+            "logo": "assets/logos/tool-vitest.svg"
+          },
+          {
+            "label": "Playwright",
+            "logo": "assets/logos/tool-playwright.svg"
+          },
+          {
+            "label": "PWA",
+            "logo": "assets/logos/tool-pwa.svg"
+          },
+          {
+            "label": "Google Cloud",
+            "logo": "assets/logos/tool-googlecloud.svg"
+          },
+          {
+            "label": "Docker",
+            "logo": "assets/logos/tool-docker.svg"
+          },
+          {
+            "label": "Mercado Pago",
+            "logo": "assets/logos/tool-mercadopago.svg"
           },
           {
             "label": "Canva",
@@ -380,7 +429,7 @@
         ]
       },
       {
-        "title": "INTELIGÊNCIA ARTIFICIAL",
+        "title": "Inteligência Artificial",
         "items": [
           {
             "label": "Claude",
@@ -405,13 +454,37 @@
           {
             "label": "Antigravity",
             "logo": "assets/logos/antigravity.jpg"
+          },
+          {
+            "label": "MediaPipe",
+            "logo": "assets/logos/tool-mediapipe.svg"
+          },
+          {
+            "label": "PyTorch",
+            "logo": "assets/logos/tool-pytorch.svg"
+          },
+          {
+            "label": "OpenCV",
+            "logo": "assets/logos/tool-opencv.svg"
+          },
+          {
+            "label": "ONNX",
+            "logo": "assets/logos/tool-onnx.svg"
+          },
+          {
+            "label": "Hugging Face",
+            "logo": "assets/logos/tool-huggingface.svg"
+          },
+          {
+            "label": "NVIDIA TAO",
+            "logo": "assets/logos/tool-nvidia.svg"
           }
         ]
       }
     ]
   },
   "partners": {
-    "heading": "Parceiros & Alinhamento",
+    "heading": "Alinhamento",
     "intro": "Diretrizes e redes que orientam o trabalho em sala de aula.",
     "items": [
       {
@@ -429,89 +502,89 @@
     ]
   },
   "timeline": {
-    "heading": "Linha do tempo — Portfólio",
-    "intro": "Da web pessoal aos projetos atuais em sala de aula: a sequência de trabalhos, produtos e materiais que constroem esse percurso.",
+    "heading": "Projetos",
+    "intro": "Toque em uma logo para ver o que é e visitar.",
     "items": [
       {
-        "era": "Atual",
-        "title": "Q3 Orça",
-        "org": "www.q3orca.com.br",
-        "type": "Produto atual",
-        "description": "Orçamentos profissionais em 2 minutos para prestadores de serviço: modelos prontos para 28 profissões, envio pelo WhatsApp, aprovação pelo link e recebimento por Pix. Plano grátis e plano Pro com a marca do profissional.",
-        "url": "https://www.q3orca.com.br",
-        "logo": "assets/logos/q3orca.png"
-      },
-      {
-        "era": "Atual",
-        "title": "GTA6VIU",
-        "org": "gta6viu.com.br",
-        "type": "Produto atual",
-        "description": "Perfil de fã com os lances mais absurdos das lives brasileiras de GTA 6: cortes verticais com legenda em PT-BR e crédito ao streamer, publicados no Instagram, YouTube Shorts, Facebook e TikTok por um agente de IA que roda 24 h, com curadoria e política de conteúdo.",
-        "url": "https://gta6viu.com.br",
-        "logo": "assets/logos/gta6viu.png"
-      },
-      {
-        "era": "Atual",
-        "title": "IdeaLab Games",
-        "org": "idealabgames.web.app",
-        "type": "Produto atual",
-        "description": "Hub e vitrine dos jogos HTML criados pelos alunos: organização do projeto em tarefas e versões, feedback dos professores por rubrica e publicação para a comunidade jogar.",
-        "url": "https://idealabgames.web.app",
-        "logo": "assets/logos/idealabgames.svg"
-      },
-      {
-        "era": "Atual",
-        "title": "Izicode RPG Maker",
-        "org": "izicodeedurpg.vercel.app",
-        "type": "Produto atual",
-        "description": "Plataforma educacional STEAM gamificada, com mecânicas de RPG (progressão, missões e recompensas) para engajar estudantes em ciência, tecnologia, engenharia, artes e matemática.",
-        "url": "https://izicodeedurpg.vercel.app",
-        "logo": "assets/logos/rpgmaker.jpeg"
-      },
-      {
-        "era": "Atual",
-        "title": "Beerlanda",
-        "org": "beerlanda.com.br",
-        "type": "Projeto pessoal",
-        "description": "Marca de sabonetes, bálsamos e velas artesanais naturais — catálogo de produtos de cuidado pessoal e ambientação feitos à mão.",
-        "url": "https://beerlanda.com.br",
-        "logo": "assets/logos/beerlanda.png"
-      },
-      {
-        "era": "Atual",
-        "title": "WiW Speak",
-        "org": "freehands.com.br",
-        "type": "Startup de alunos · mentoria",
-        "description": "Tradutor de Libras com IA e dispositivo vestível. Nasceu como projeto de alunos em sala de aula e virou startup, com os estudantes como cofundadores e mentoria e orientação de Rogério; em rodada pré-seed.",
-        "url": "https://freehands.com.br",
-        "logo": "assets/logos/wiwspeak.png"
-      },
-      {
-        "era": "Atual",
-        "title": "Dpoint — Ponto de Campo",
-        "org": "GitHub · rberlanda04/dpoint",
-        "type": "Produto atual",
-        "description": "Controle de presença para equipes em campo — obras, manutenção, entregas e inspeção — com check-in por QR Code, validação por GPS, foto de evidência e painel multiempresa.",
-        "url": "https://dpoint-d138c.web.app/",
-        "logo": "assets/logos/dpoint.png"
-      },
-      {
-        "era": "Atual",
+        "era": "Atuais",
         "title": "Izicode Edu",
         "org": "izicode.com.br",
         "type": "Produto atual",
         "description": "Robótica e inovação para escolas: cultura maker, STEAM e robótica integradas à BNCC, laboratórios maker e formação docente. Plataforma com planos de aula por IA, Academia do Professor, biblioteca de roteiros e blog para professores.",
         "url": "https://izicode.com.br",
-        "logo": "assets/logos/izicode.png"
+        "logo": "assets/logos/izicode-animada.svg"
       },
       {
-        "era": "Robótica na Rede Marista",
-        "title": "Currículo 2022",
-        "org": "Rogerio H. Berlanda",
-        "type": "Currículo",
-        "description": "Currículo atual: professor de robótica na Rede Marista Brasil, com trajetória em tecnologia e inovação.",
-        "url": "https://gamma.app/docs/Rogerio-H-Berlanda-iziqo24keh3fi98",
-        "logo": "assets/logos/gamma.jpg"
+        "era": "Atuais",
+        "title": "Beerlanda",
+        "org": "beerlanda.com.br",
+        "type": "Projeto pessoal",
+        "description": "Marca de sabonetes, bálsamos e velas artesanais naturais — catálogo de produtos de cuidado pessoal e ambientação feitos à mão.",
+        "url": "https://beerlanda.com.br",
+        "logo": "assets/logos/beerlanda-voando.svg"
+      },
+      {
+        "era": "Atuais",
+        "title": "Q3 Orça",
+        "org": "www.q3orca.com.br",
+        "type": "Produto atual",
+        "description": "Orçamentos profissionais em 2 minutos para prestadores de serviço: modelos prontos para 28 profissões, envio pelo WhatsApp, aprovação pelo link e recebimento por Pix. Plano grátis e plano Pro com a marca do profissional.",
+        "url": "https://www.q3orca.com.br",
+        "logo": "assets/logos/q3orca-animada.svg"
+      },
+      {
+        "era": "Atuais",
+        "title": "6VIU",
+        "org": "6viu.com",
+        "type": "Produto atual",
+        "description": "Os lances mais absurdos das lives de jogos, legendados: cortes verticais de CS2, Minecraft, GTA 6 e outros jogos, com crédito ao streamer, publicados por agentes de IA com curadoria.",
+        "url": "https://6viu.com",
+        "logo": "assets/logos/6viu-simbolo.svg"
+      },
+      {
+        "era": "Atuais",
+        "title": "GTA6VIU",
+        "org": "gta6viu.com.br",
+        "type": "Produto atual",
+        "description": "Perfil de fã com os lances mais absurdos das lives brasileiras de GTA 6: cortes verticais com legenda em PT-BR e crédito ao streamer, publicados no Instagram, YouTube Shorts, Facebook e TikTok por um agente de IA que roda 24 h, com curadoria e política de conteúdo.",
+        "url": "https://gta6viu.com.br",
+        "logo": "assets/logos/gta6viu-animada.svg"
+      },
+      {
+        "era": "Atuais",
+        "title": "PixelMox",
+        "org": "pixelmox.web.app",
+        "type": "Projeto educacional",
+        "description": "Pixel art educativa: códigos e lógica para aprender pensamento computacional desenhando.",
+        "url": "https://pixelmox.web.app",
+        "logo": "assets/logos/pixelmox-animada.svg"
+      },
+      {
+        "era": "Atuais",
+        "title": "Gota de Nankin",
+        "org": "gota-de-nankin.web.app",
+        "type": "Jogo",
+        "description": "O Caderno Esquecido: jogo grátis desenhado à mão. Devolva a peça que falta a cada bonequinho e libere a história dele. Abre no celular, sem instalar nada.",
+        "url": "https://gota-de-nankin.web.app",
+        "logo": "assets/logos/gotadenankin-animada.svg"
+      },
+      {
+        "era": "Atuais",
+        "title": "Elementar",
+        "org": "mindelements-ba67e.web.app",
+        "type": "App de bem-estar",
+        "description": "Mindfulness dos 4 elementos: descubra seu elemento em 2 minutos e respire com ele todos os dias.",
+        "url": "https://mindelements-ba67e.web.app",
+        "logo": "assets/logos/elementar-animada.svg"
+      },
+      {
+        "era": "Atuais",
+        "title": "WiW Speak",
+        "org": "freehands.com.br",
+        "type": "Startup de alunos · mentoria",
+        "description": "Tradutor de Libras com IA e dispositivo vestível. Nasceu como projeto de alunos em sala de aula e virou startup, com os estudantes como cofundadores e mentoria e orientação de Rogério; em rodada pré-seed.",
+        "url": "https://freehands.com.br",
+        "logo": "assets/logos/wiwspeak-animada.svg"
       },
       {
         "era": "Materiais didáticos",
@@ -520,7 +593,7 @@
         "type": "Material didático",
         "description": "Material sobre pensamento de startup aplicado à inovação sustentável.",
         "url": "https://gamma.app/docs/Startup-Thinking-Inovando-para-um-Futuro-Sustentavel-duyavx13wz1py5k",
-        "logo": "assets/logos/gamma.jpg"
+        "logo": "assets/logos/ic-startup-thinking.svg"
       },
       {
         "era": "Materiais didáticos",
@@ -529,7 +602,7 @@
         "type": "Material didático",
         "description": "Metodologia e exemplos de ensino de lógica de programação em sala de aula.",
         "url": "https://gamma.app/docs/Logica-de-programacao-em-salas-de-aulas-7hsoz149ey0kvz5",
-        "logo": "assets/logos/gamma.jpg"
+        "logo": "assets/logos/ic-logica-programacao.svg"
       },
       {
         "era": "Materiais didáticos",
@@ -538,7 +611,7 @@
         "type": "Material didático",
         "description": "Conteúdo de sala de aula sobre e-business.",
         "url": "https://gamma.app/docs/E-Business-Conceitos-Historia-e-Diferencas-tvf8oa0aqxc7oq4",
-        "logo": "assets/logos/gamma.jpg"
+        "logo": "assets/logos/ic-e-business.svg"
       },
       {
         "era": "Materiais didáticos",
@@ -547,7 +620,7 @@
         "type": "Material didático",
         "description": "Conteúdo de sala de aula sobre sistemas operacionais.",
         "url": "https://gamma.app/docs/Sistemas-Operacionais-09ansch7xjkpzs8",
-        "logo": "assets/logos/gamma.jpg"
+        "logo": "assets/logos/ic-sistemas-operacionais.svg"
       },
       {
         "era": "Materiais didáticos",
@@ -556,58 +629,67 @@
         "type": "Material didático",
         "description": "Conteúdo de sala de aula sobre arquitetura de computadores.",
         "url": "https://gamma.app/docs/Arquitetura-dos-computadores-9ti70ozf8er9vfs",
-        "logo": "assets/logos/gamma.jpg"
+        "logo": "assets/logos/ic-arquitetura-computadores.svg"
       },
       {
-        "era": "Educação em blockchain",
+        "era": "Materiais didáticos",
         "title": "Segurança Digital",
         "org": "Gamma",
         "type": "Apresentação",
         "description": "Material didático sobre segurança digital.",
         "url": "https://gamma.app/docs/Seguranca-Digital-vwy3k8wz6l7aizo",
-        "logo": "assets/logos/gamma.jpg"
+        "logo": "assets/logos/ic-seguranca-digital.svg"
       },
       {
-        "era": "Educação em blockchain",
+        "era": "Materiais didáticos",
         "title": "Comunidade IZICRIPTO — Blockchain, NFTs e DeFi",
         "org": "Gamma",
         "type": "Apresentação",
         "description": "Material sobre a comunidade IziCripto: blockchain, NFTs, DeFi e educação em criptoativos.",
         "url": "https://gamma.app/docs/Comunidade-IZICRIPTO-Aprenda-Blockchain-NFTs-DeFi-e-Mais-dyghf5ppti0p1c0",
-        "logo": "assets/logos/github-izicripto.png"
+        "logo": "assets/logos/ic-comunidade-izicripto.svg"
       },
       {
-        "era": "Educação em blockchain",
+        "era": "Trajetória",
+        "title": "Currículo 2022",
+        "org": "Rogerio H. Berlanda",
+        "type": "Currículo",
+        "description": "Currículo atual: professor de robótica na Rede Marista Brasil, com trajetória em tecnologia e inovação.",
+        "url": "https://gamma.app/docs/Rogerio-H-Berlanda-iziqo24keh3fi98",
+        "logo": "assets/logos/ic-curriculo-2022.svg"
+      },
+      {
+        "era": "Trajetória",
         "title": "IziCripto",
         "org": "izicripto.surge.sh",
         "type": "Projeto pessoal",
         "description": "Plataforma de educação em blockchain e criptoativos, com consultoria, workshops e curso introdutório.",
         "url": "https://izicripto.surge.sh/",
-        "logo": "assets/logos/github-izicripto.png"
+        "logo": "assets/logos/ic-izicripto.svg"
       },
       {
-        "era": "Primeiros projetos",
+        "era": "Trajetória",
         "title": "Dropefly",
         "org": "dropefly.surge.sh",
         "type": "Projeto pessoal",
         "description": "Projeto para viajantes que documentam suas jornadas através de imagens aéreas capturadas por drones.",
         "url": "https://dropefly.surge.sh/",
-        "logo": "assets/logos/dropefly.png"
+        "logo": "assets/logos/ic-dropefly.svg"
       },
       {
-        "era": "Primeiros projetos",
+        "era": "Trajetória",
         "title": "Currículo & portfólio pessoal",
         "org": "rberlanda.surge.sh",
         "type": "Projeto pessoal",
         "description": "Primeira versão do currículo online, com experiência profissional, skills técnicas e certificações.",
         "url": "https://rberlanda.surge.sh/",
-        "logo": "assets/logos/logo.jpeg"
+        "logo": "assets/logos/logo.png"
       }
     ]
   },
   "impactStats": {
-    "heading": "Impacto em números",
-    "intro": "O alcance da robótica e da cultura maker em sala de aula, ano a ano.",
+    "heading": "Impacto em sala de aula",
+    "intro": "Robótica e cultura maker, ano a ano.",
     "featuredLabels": [
       "Alunos",
       "Projetos"
@@ -722,19 +804,19 @@
     ]
   },
   "mentoredProjects": {
-    "heading": "Projetos mentorados",
-    "intro": "Trabalhos que saíram do papel: projetos desenvolvidos pelos próprios estudantes, do primeiro protótipo à apresentação final.",
+    "heading": "Projetos de estudantes",
+    "intro": "Feitos pelos próprios estudantes, com mentoria.",
     "items": [
       {
         "title": "WiW Speak",
         "event": "Startup de alunos · mentoria e orientação",
         "description": "Tradutor de Libras com IA e dispositivo vestível (HealthTech/EdTech). Os alunos que construíram o protótipo são os cofundadores; a startup busca o primeiro investidor e se prepara para a FEBRACE e o MIT Solve.",
-        "logo": "assets/logos/wiwspeak.png",
+        "logo": "assets/logos/wiwspeak-sem-fundo.png",
         "url": "https://freehands.com.br"
       }
     ]
   },
   "contact": {
-    "heading": "Contato"
+    "heading": "Vamos conversar?"
   }
 }

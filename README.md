@@ -6,32 +6,63 @@ Estrutura de site (HTML + CSS + JS puro, sem build) para um currículo web integ
 
 ```
 cvrberlanda/
-├── firebase.json          # configuração do Firebase Hosting
-├── .firebaserc             # id do projeto Firebase (trocar antes do deploy)
-└── public/                 # pasta publicada (raiz do site)
-    ├── index.html           # marcação/seções da página
+├── firebase.json / vercel.json   # hospedagem
+├── firestore.rules               # quem pode ler e gravar cada coleção
+└── public/                       # pasta publicada (raiz do site)
+    ├── index.html                 # currículo (página pública)
+    ├── admin.html                 # painel do dono (entrada com Google)
+    ├── cadastro-projeto.html      # formulário dos estudantes
     ├── css/
-    │   └── styles.css        # design system (tokens, tema claro/escuro, responsivo)
+    │   ├── styles.css              # cores, tema claro/escuro, página pública e peças compartilhadas
+    │   ├── formulario.css          # formulário em etapas, upload e grade de ODS
+    │   ├── admin.css               # painel
+    │   └── admin-dashboard.css     # gráficos da área "Números"
     ├── js/
-    │   └── main.js            # lê data/profile.json e renderiza todas as seções
+    │   ├── main.js                 # lê data/profile.json e monta o currículo
+    │   ├── admin.js                # entrada com Google e acesso ao Firestore
+    │   ├── admin-ui.js             # telas do painel (Início, Projetos, Agenda, Mensagens)
+    │   ├── admin-dashboard.js      # gráficos da área "Números"
+    │   ├── cadastro-projeto.js     # formulário dos estudantes
+    │   └── imagem.js               # comprime a imagem antes de gravar
     └── data/
-        └── profile.json        # TODO o conteúdo (nome, bio, experiência, linha do tempo, competições, contato)
+        └── profile.json            # TODO o conteúdo fixo do currículo
 ```
+
+## Como a página funciona
+
+A ideia é mostrar **só as logos**: cada marca aparece como uma logo com o nome embaixo, e o texto
+(o que é, tipo, link) abre numa janela quando a pessoa toca na logo.
+
+Seções, na ordem: topo (nome, cargo, frase, áreas, contatos e números somados), Onde atuo, Projetos
+(com filtro por fase), Impacto por ano, Olimpíadas e eventos (com os anos de participação), Ferramentas,
+Projetos de estudantes, Agenda (só aparece se houver evento) e Contato.
 
 ## Como o conteúdo está organizado
 
-O arquivo `public/data/profile.json` é a única fonte de conteúdo. Seções:
+O arquivo `public/data/profile.json` é a única fonte do conteúdo fixo:
 
-- `profile` — nome, cargo, tagline, localização, e-mail, redes sociais.
-- `about` — texto "Sobre".
-- `currentRoles` — cargos atuais (as duas escolas Marista + Izicode Edu).
-- `projects` — os dois projetos mais robustos em desenvolvimento (Izicode Landing e WiW Speak/Learnfreehands), com stack, link do repositório e link de demo.
-- `githubAccounts` — as 4 contas/organizações do GitHub (rberlanda01, izicripto, dbmox, rberlanda04) com uma linha de contexto de cada uma.
-- `skills` — grupos de competências (Robótica & Maker, Educação & Currículo, Tecnologia & Inovação).
-- `timeline` — a linha do tempo do portfólio, **em ordem cronológica**: primeiro os projetos mais antigos (`*.surge.sh`), depois os materiais didáticos (Gamma) e por fim o produto atual (`izicodeedu-532ac.web.app`). Cada item tem `era`, `title`, `org`, `type`, `description` e `url`.
-- `competitions` — chips de olimpíadas/eventos (OBT, OBES, OBA, OBAFOG, OBR, FMR Hackathon Programar, Eventos Maker). Os nomes completos de cada sigla ficam marcados como ajuste fino no campo `footnote` — vale confirmar as edições/anos exatos antes de publicar.
-- `mentoredProjects` — lista vazia de propósito: é o espaço para cadastrar, um a um, os projetos de estudantes mentorados (título, evento, descrição, e futuramente foto/link).
-- `contact` — textos da seção de contato.
+- `profile` — nome, cargo, frase, `focus` (áreas mostradas no topo), `teachingYears` (anos em sala de aula, mostrado nos números do topo), localização, e-mails e redes.
+- `currentRoles` — onde atuo (logo, cargo, escola).
+- `timeline` — os projetos. O campo `era` de cada item vira um filtro ("Atuais", "Materiais didáticos",
+  "Trajetória"). Para incluir um projeto, adicione um item com `era`, `title`, `org`, `type`,
+  `description`, `url` e `logo` (arquivo em `public/assets/logos/`). Sem `logo`, aparecem as iniciais.
+- `impactStats` — números por ano. O topo soma os rótulos de `featuredLabels`.
+- `competitions` — `catalog` (sigla, nome, logo) e `byYear` (quais siglas em cada ano).
+- `techStack` e `partners` — logos das ferramentas e do alinhamento (BNCC, ODS...).
+- `mentoredProjects` — projetos de estudantes fixos. Os aprovados no painel entram sozinhos.
+- `about`, `skills` e `githubAccounts` — não aparecem na página; `skills` ainda alimenta um gráfico do painel.
+
+O que vem do Firestore: mensagens de contato, projetos enviados pelos estudantes, eventos da agenda
+e o contador de acessos (que não conta os testes em `localhost`).
+
+## Painel (`/admin`)
+
+- **Início**: acessos, projetos para revisar, mensagens novas e próximo evento, com os projetos
+  pendentes prontos para aprovar ou reprovar.
+- **Projetos**: filtro por situação, busca, criar, editar e excluir. A nota (1 a 10) define a ordem no currículo.
+- **Agenda**: próximos eventos e os que já aconteceram.
+- **Mensagens**: leitura e botão para responder por e-mail. "Nova" é marcada no próprio navegador.
+- **Números**: gráficos de acessos, impacto, competições e portfólio.
 
 ## Rodando localmente
 
@@ -64,15 +95,7 @@ O link gerado (algo como `https://SEU-PROJECT-ID.web.app`) passa a ser o portal 
 ## Replicando como produto para outra pessoa
 
 1. Duplicar a pasta do projeto.
-2. Substituir todo o conteúdo de `public/data/profile.json` pelos dados da nova pessoa.
+2. Substituir todo o conteúdo de `public/data/profile.json` pelos dados da nova pessoa e trocar as logos em `public/assets/logos/`.
 3. Se quiser uma identidade visual diferente, ajustar só as variáveis no topo de `public/css/styles.css` (`--color-primary`, `--color-accent`, etc.) — o resto do layout se adapta automaticamente.
-4. Trocar `.firebaserc` para o novo projeto Firebase e fazer o deploy.
+4. Trocar a configuração do Firebase (`firebaseConfig` em `main.js`, `admin.js` e `cadastro-projeto.js`), o e-mail do dono em `admin.js` e `firestore.rules`, e o `.firebaserc`; depois fazer o deploy.
 
-Nenhum outro arquivo precisa ser tocado para o caso de uso básico — é por isso que a estrutura funciona como um template reaproveitável.
-
-## Pendências / próximos ajustes sugeridos
-
-- Preencher os links de redes sociais em `profile.social` (hoje vazios).
-- Confirmar os nomes completos das siglas de competições em `competitions.items`.
-- Popular `mentoredProjects.items` com os primeiros projetos de estudantes (fotos podem ir em `public/assets/`).
-- Definir datas/anos reais para cada fase da linha do tempo, se quiser exibi-los (hoje a ordenação é só por sequência, sem datas fixas).

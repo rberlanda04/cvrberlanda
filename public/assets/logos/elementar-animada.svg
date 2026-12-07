@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="Elementar">
+  <!-- Marca provisória feita para o currículo: um círculo em quatro partes (água, fogo, terra, ar);
+       cada parte se destaca na sua vez. -->
+  <style>
+    .e0 { animation: e0 4s ease-in-out 0s infinite; } @keyframes e0 { 0%, 25%, 100% { transform: translate(0, 0); } 12% { transform: translate(-4px, -4px); } }
+    .e1 { animation: e1 4s ease-in-out 1s infinite; } @keyframes e1 { 0%, 25%, 100% { transform: translate(0, 0); } 12% { transform: translate(4px, -4px); } }
+    .e2 { animation: e2 4s ease-in-out 2s infinite; } @keyframes e2 { 0%, 25%, 100% { transform: translate(0, 0); } 12% { transform: translate(4px, 4px); } }
+    .e3 { animation: e3 4s ease-in-out 3s infinite; } @keyframes e3 { 0%, 25%, 100% { transform: translate(0, 0); } 12% { transform: translate(-4px, 4px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="96" height="96" rx="20" fill="#1e1f20"/>
+  <path class="e0" fill="#93aebd" d="M45 45V18A27 27 0 0 0 18 45Z"/>
+  <path class="e1" fill="#e3a463" d="M51 45H78A27 27 0 0 0 51 18Z"/>
+  <path class="e2" fill="#7a776c" d="M51 51V78A27 27 0 0 0 78 51Z"/>
+  <path class="e3" fill="#dcd8cf" d="M45 51H18A27 27 0 0 0 45 78Z"/>
+</svg>

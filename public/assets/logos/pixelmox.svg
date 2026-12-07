@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="PixelMox" shape-rendering="crispEdges">
+  <!-- Marca provisória feita para o currículo, com as cores do site do PixelMox:
+       um "P" em pixels sobre azul-marinho, com pixels soltos nas cores de destaque. -->
+  <rect width="96" height="96" rx="20" fill="#141a33" shape-rendering="auto"/>
+  <g fill="#ffc436">
+    <rect x="24" y="16" width="8" height="64"/>
+    <rect x="32" y="16" width="24" height="8"/>
+    <rect x="56" y="24" width="8" height="24"/>
+    <rect x="32" y="48" width="24" height="8"/>
+  </g>
+  <rect x="40" y="32" width="8" height="8" fill="#38bdf8"/>
+  <rect x="48" y="64" width="8" height="8" fill="#ff5e99"/>
+  <rect x="64" y="64" width="8" height="8" fill="#10b981"/>
+  <rect x="56" y="72" width="8" height="8" fill="#8b5cf6"/>
+</svg>

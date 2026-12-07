@@ -3,153 +3,197 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Painel — Portfólio, Eventos e Contatos</title>
+  <title>Painel do currículo</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" href="assets/logos/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/formulario.css" />
   <link rel="stylesheet" href="css/admin-dashboard.css" />
+  <link rel="stylesheet" href="css/admin.css" />
   <script>
     document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") || "light");
   </script>
 </head>
-<body>
-  <div class="admin-page">
-    <!-- LOGIN -->
-    <div class="admin-login-wrap" id="admin-login-wrap">
-      <div class="admin-login-card">
-        <img class="admin-login-logo" src="assets/logos/logo.png" alt="" />
-        <h1 class="section-title" style="text-align: center;">Painel</h1>
-        <p class="section-intro" style="text-align: center; margin-inline: auto;">Login restrito.</p>
-        <p class="field-error" id="admin-login-error" role="alert"></p>
-        <button type="button" class="btn btn-primary" id="admin-google-btn">Entrar com Google</button>
-      </div>
+<body class="admin-body">
+  <!-- ENTRADA -->
+  <main class="login" id="admin-login-wrap">
+    <div class="card login-card">
+      <img class="login-avatar" src="assets/logos/logo.png" alt="" />
+      <h1>Painel do currículo</h1>
+      <p>Acesso restrito ao dono do site.</p>
+      <button type="button" class="btn btn-primary" id="admin-google-btn">Entrar com Google</button>
+      <p class="field-error" id="admin-login-error" role="alert"></p>
+      <a class="login-back" href="./">Voltar ao currículo</a>
     </div>
+  </main>
 
-    <!-- PAINEL -->
-    <div class="admin-dashboard" id="admin-dashboard" hidden>
-      <header class="admin-header">
-        <div class="admin-header-brand">
-          <img class="admin-header-logo" src="assets/logos/logo.png" alt="" />
-          <div>
-            <span class="admin-header-title">Painel</span>
-            <span class="admin-header-subtitle">Rogerio H. Berlanda</span>
-          </div>
-        </div>
-        <button class="wizard-nav-btn" id="admin-logout">Sair</button>
-      </header>
+  <!-- PAINEL -->
+  <div class="shell" id="admin-dashboard" hidden>
+    <aside class="side">
+      <a class="side-brand" href="./" title="Abrir o currículo">
+        <img src="assets/logos/logo.png" alt="" />
+        <span>Painel<small>do currículo</small></span>
+      </a>
 
-      <div class="container admin-overview-wrap">
-        <div class="admin-overview-head">
-          <span class="admin-overview-title">Painel do currículo</span>
-          <button type="button" class="wizard-nav-btn" id="refresh-overview-btn">↻ Atualizar</button>
-        </div>
-        <div class="admin-overview" id="admin-overview" hidden>
-          <div class="stat-tile">
-            <span class="stat-icon stat-icon-visits" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" /></svg>
-            </span>
-            <span class="stat-count" id="stat-visits">—</span>
-            <span class="stat-label">Acessos ao currículo</span>
-          </div>
-          <div class="stat-tile">
-            <span class="stat-icon stat-icon-projects" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" /></svg>
-            </span>
-            <span class="stat-count" id="stat-projects">—</span>
-            <span class="stat-label">Projetos cadastrados</span>
-          </div>
-          <div class="stat-tile">
-            <span class="stat-icon stat-icon-events" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4M16 3v4M3 10h18" /></svg>
-            </span>
-            <span class="stat-count" id="stat-events">—</span>
-            <span class="stat-label">Eventos publicados</span>
-          </div>
-          <div class="stat-tile">
-            <span class="stat-icon stat-icon-messages" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
-            </span>
-            <span class="stat-count" id="stat-messages">—</span>
-            <span class="stat-label">Mensagens recebidas</span>
-          </div>
-        </div>
-      </div>
-
-      <nav class="admin-tabs" id="admin-tabs">
-        <button type="button" class="admin-tab" data-tab="dashboard" aria-selected="true">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>
-          Dashboard
+      <nav class="side-nav" id="admin-nav" aria-label="Áreas do painel">
+        <button type="button" class="side-link" data-view="inicio" aria-current="page">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1Z" /></svg>
+          <span>Início</span>
         </button>
-        <button type="button" class="admin-tab" data-tab="projects" aria-selected="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" /></svg>
-          Portfólio
+        <button type="button" class="side-link" data-view="projetos">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" /></svg>
+          <span>Projetos</span>
+          <span class="badge" id="badge-projetos" hidden></span>
         </button>
-        <button type="button" class="admin-tab" data-tab="events" aria-selected="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4M16 3v4M3 10h18" /></svg>
-          Eventos
+        <button type="button" class="side-link" data-view="agenda">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4M16 3v4M3 10h18" /></svg>
+          <span>Agenda</span>
         </button>
-        <button type="button" class="admin-tab" data-tab="messages" aria-selected="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
-          Mensagens
+        <button type="button" class="side-link" data-view="mensagens">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+          <span>Mensagens</span>
+          <span class="badge" id="badge-mensagens" hidden></span>
+        </button>
+        <button type="button" class="side-link" data-view="numeros">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>
+          <span>Números</span>
         </button>
       </nav>
 
-      <div class="container admin-container">
-        <section class="admin-section" id="tab-dashboard">
-          <div class="dash-root" id="dash-root"></div>
-        </section>
-
-        <section class="admin-section" id="tab-projects" hidden>
-          <div class="admin-section-head">
-            <div>
-              <h2 class="section-title">Portfólio de projetos</h2>
-              <p class="section-intro" id="projects-empty">Carregando…</p>
-            </div>
-            <button type="button" class="btn btn-primary" id="new-project-btn">+ Novo projeto</button>
-          </div>
-          <div class="admin-list" id="projects-list"></div>
-        </section>
-
-        <section class="admin-section" id="tab-events" hidden>
-          <div class="admin-section-head">
-            <div>
-              <h2 class="section-title">Eventos</h2>
-              <p class="section-intro" id="events-empty">Carregando…</p>
-            </div>
-            <button type="button" class="btn btn-primary" id="new-event-btn">+ Novo evento</button>
-          </div>
-          <div class="admin-list" id="events-list"></div>
-        </section>
-
-        <section class="admin-section" id="tab-messages" hidden>
-          <h2 class="section-title">Mensagens de contato</h2>
-          <p class="section-intro" id="messages-empty">Carregando…</p>
-          <div class="admin-list" id="messages-list"></div>
-        </section>
+      <div class="side-foot">
+        <button type="button" class="side-link" id="theme-toggle">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" /></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" /></svg>
+          <span>Tema</span>
+        </button>
+        <button type="button" class="side-link" id="admin-logout">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10" /></svg>
+          <span>Sair</span>
+        </button>
       </div>
-    </div>
+    </aside>
 
-    <!-- MODAL: criar/editar projeto ou evento -->
-    <div class="admin-modal-overlay" id="admin-modal-overlay" hidden>
-      <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
-        <div class="admin-modal-head">
-          <h3 id="admin-modal-title">Novo projeto</h3>
-          <button type="button" class="admin-modal-close" id="admin-modal-close" aria-label="Fechar">&times;</button>
+    <main class="main" id="admin-main" tabindex="-1">
+      <!-- INÍCIO -->
+      <section class="view" id="view-inicio" aria-labelledby="inicio-title">
+        <header class="view-head">
+          <div>
+            <h1 id="inicio-title">Olá</h1>
+            <p id="inicio-sub">Veja o que precisa de você hoje.</p>
+          </div>
+          <button type="button" class="btn btn-ghost" id="refresh-btn">Atualizar</button>
+        </header>
+
+        <div class="kpis" id="inicio-kpis"></div>
+
+        <div class="home-grid">
+          <section class="panel" aria-labelledby="pendentes-title">
+            <header class="panel-head">
+              <h2 id="pendentes-title">Aguardando sua revisão</h2>
+              <button type="button" class="link-btn" data-go="projetos">Ver todos os projetos</button>
+            </header>
+            <div class="list" id="inicio-pendentes"></div>
+          </section>
+
+          <section class="panel" aria-labelledby="recentes-title">
+            <header class="panel-head">
+              <h2 id="recentes-title">Mensagens recentes</h2>
+              <button type="button" class="link-btn" data-go="mensagens">Ver todas</button>
+            </header>
+            <div class="list" id="inicio-mensagens"></div>
+          </section>
+
+          <section class="panel panel-wide" aria-labelledby="atalhos-title">
+            <header class="panel-head"><h2 id="atalhos-title">Atalhos</h2></header>
+            <div class="shortcuts">
+              <button type="button" class="btn btn-ghost" id="atalho-projeto">Novo projeto</button>
+              <button type="button" class="btn btn-ghost" id="atalho-evento">Novo evento</button>
+              <button type="button" class="btn btn-ghost" id="atalho-formulario">Copiar link do formulário dos estudantes</button>
+              <a class="btn btn-ghost" href="./" target="_blank" rel="noopener">Abrir o currículo</a>
+            </div>
+          </section>
         </div>
-        <form class="admin-modal-form" id="admin-modal-form" novalidate>
-          <div id="admin-modal-fields"></div>
-          <p class="field-error" id="admin-modal-error" role="alert"></p>
-          <div class="admin-modal-actions">
-            <button type="button" class="wizard-nav-btn" id="admin-modal-cancel">Cancelar</button>
-            <button type="submit" class="btn btn-primary" id="admin-modal-save">Salvar</button>
+      </section>
+
+      <!-- PROJETOS -->
+      <section class="view" id="view-projetos" aria-labelledby="projetos-title" hidden>
+        <header class="view-head">
+          <div>
+            <h1 id="projetos-title">Projetos de estudantes</h1>
+            <p>Os aprovados aparecem no currículo, em ordem de nota.</p>
           </div>
-        </form>
-      </div>
-    </div>
+          <button type="button" class="btn btn-primary" id="new-project-btn">Novo projeto</button>
+        </header>
+        <div class="toolbar">
+          <div class="pills" id="projetos-filtros" role="group" aria-label="Filtrar por situação"></div>
+          <label class="search">
+            <span class="sr-only">Buscar projeto</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <input type="search" id="projetos-busca" placeholder="Buscar pelo nome" />
+          </label>
+        </div>
+        <div class="list" id="projects-list"></div>
+      </section>
+
+      <!-- AGENDA -->
+      <section class="view" id="view-agenda" aria-labelledby="agenda-title" hidden>
+        <header class="view-head">
+          <div>
+            <h1 id="agenda-title">Agenda</h1>
+            <p>Palestras, workshops e apresentações que aparecem no currículo.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="new-event-btn">Novo evento</button>
+        </header>
+        <div id="events-list"></div>
+      </section>
+
+      <!-- MENSAGENS -->
+      <section class="view" id="view-mensagens" aria-labelledby="mensagens-title" hidden>
+        <header class="view-head">
+          <div>
+            <h1 id="mensagens-title">Mensagens</h1>
+            <p>Enviadas pelo formulário de contato do currículo.</p>
+          </div>
+        </header>
+        <div class="list" id="messages-list"></div>
+      </section>
+
+      <!-- NÚMEROS -->
+      <section class="view" id="view-numeros" aria-labelledby="numeros-title" hidden>
+        <header class="view-head">
+          <div>
+            <h1 id="numeros-title">Números</h1>
+            <p>Acessos, impacto, competições e portfólio em gráficos.</p>
+          </div>
+          <button type="button" class="btn btn-ghost" id="refresh-numeros-btn">Atualizar</button>
+        </header>
+        <div class="dash-root" id="dash-root"></div>
+      </section>
+    </main>
   </div>
+
+  <!-- Janela de formulário (criar/editar) e de confirmação -->
+  <dialog class="modal" id="admin-modal" aria-labelledby="admin-modal-title">
+    <form class="modal-form" id="admin-modal-form" novalidate>
+      <header class="modal-head">
+        <h2 id="admin-modal-title"></h2>
+        <button type="button" class="icon-btn" id="admin-modal-close" aria-label="Fechar">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </header>
+      <div class="modal-body" id="admin-modal-fields"></div>
+      <footer class="modal-foot">
+        <p class="field-error" id="admin-modal-error" role="alert"></p>
+        <button type="button" class="btn btn-ghost" id="admin-modal-cancel">Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="admin-modal-save">Salvar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script type="module" src="js/admin.js"></script>
 </body>

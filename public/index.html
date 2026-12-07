@@ -27,11 +27,11 @@
   <link rel="icon" href="assets/logos/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <script>
-    // Aplica o tema antes da primeira pintura da página, pra não piscar
-    // escuro em quem tem o sistema no escuro — o padrão é sempre claro.
+    // Aplica o tema antes da primeira pintura da página, pra não piscar.
+    // O padrão é sempre claro; só muda se a pessoa já escolheu antes.
     document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") || "light");
   </script>
 </head>
@@ -40,219 +40,195 @@
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="site-header">
-    <nav class="nav container">
+    <div class="container nav">
       <a class="brand" href="#topo">
         <span class="brand-mark" aria-hidden="true" id="brand-mark"><span id="brand-initials">RB</span></span>
-        <span class="brand-name" id="nav-name">Carregando…</span>
+        <span class="brand-name" id="nav-name">Rogerio H. Berlanda</span>
       </a>
-
-      <button class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+      <nav class="nav-links" aria-label="Seções">
+        <a href="#projetos">Projetos</a>
+        <a href="#impacto">Impacto</a>
+        <a href="#competicoes">Olimpíadas</a>
+        <a href="#ferramentas">Ferramentas</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <button class="icon-btn" id="theme-toggle" aria-label="Alternar tema claro/escuro" title="Alternar tema">
         <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="4.5" />
-          <path
-            d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" />
+          <path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" />
         </svg>
         <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" />
         </svg>
       </button>
-    </nav>
+    </div>
   </header>
 
   <main id="conteudo">
-    <!-- HERO -->
+    <!-- TOPO: quem é, em uma tela -->
     <section class="hero" id="topo">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow" id="hero-role">Carregando…</p>
-          <h1 id="hero-name">—</h1>
+          <p class="eyebrow" id="hero-role">Professor & Consultor em Tecnologias Educacionais</p>
+          <h1 id="hero-name">Rogerio H. Berlanda</h1>
           <p class="hero-tagline" id="hero-tagline"></p>
-          <p class="hero-location" id="hero-location"></p>
+          <ul class="focus-list" id="hero-focus" aria-label="Áreas de atuação"></ul>
           <div class="hero-actions">
-            <a href="#portfolio" class="btn btn-primary">Ver portfólio</a>
-            <a href="#contato" class="btn btn-ghost">Contato</a>
+            <a href="#contato" class="btn btn-primary">Falar comigo</a>
+            <ul class="social-list" id="hero-social" aria-label="Redes e e-mail"></ul>
           </div>
+          <p class="hero-location" id="hero-location"></p>
         </div>
         <div class="hero-avatar" aria-hidden="true" id="hero-avatar">
           <span id="hero-initials">RB</span>
         </div>
       </div>
-    </section>
-
-    <!-- SOBRE -->
-    <section class="section" id="sobre">
       <div class="container">
-        <h2 class="section-title" id="about-heading">Sobre</h2>
-        <div class="about-text" id="about-text"></div>
+        <dl class="hud" id="hero-hud" aria-label="Resumo em números"></dl>
       </div>
     </section>
 
-    <!-- EXPERIÊNCIA ATUAL -->
-    <section class="section section-alt" id="experiencia">
+    <!-- ONDE ATUO -->
+    <section class="section" id="experiencia" aria-labelledby="roles-heading">
       <div class="container">
-        <h2 class="section-title" id="roles-heading">Onde estou trabalhando</h2>
-        <div class="cards-grid" id="roles-grid"></div>
+        <h2 class="section-title" id="roles-heading">Onde atuo</h2>
+        <ul class="roles-grid" id="roles-grid"></ul>
       </div>
     </section>
 
-    <!-- SKILLS -->
-    <section class="section" id="skills">
+    <!-- PROJETOS -->
+    <section class="section section-alt" id="projetos" aria-labelledby="timeline-heading">
       <div class="container">
-        <h2 class="section-title" id="skills-heading">Áreas de atuação</h2>
-        <div class="skills-groups" id="skills-groups"></div>
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="timeline-heading">Projetos</h2>
+            <p class="section-intro" id="timeline-intro"></p>
+          </div>
+          <div class="pills" id="timeline-filters" role="group" aria-label="Filtrar projetos"></div>
+        </div>
+        <ul class="logo-grid" id="timeline-list"></ul>
       </div>
     </section>
 
-    <!-- TECNOLOGIAS / PORTAL VISUAL DE LOGOS -->
-    <section class="section section-alt" id="tecnologias">
+    <!-- IMPACTO -->
+    <section class="section" id="impacto" aria-labelledby="impact-heading">
       <div class="container">
-        <h2 class="section-title" id="tech-heading">Tecnologias & Ferramentas</h2>
-        <p class="section-intro" id="tech-intro"></p>
-        <div id="tech-groups"></div>
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="impact-heading">Impacto em sala de aula</h2>
+            <p class="section-intro" id="impact-intro"></p>
+          </div>
+          <div class="pills" id="impact-years" role="group" aria-label="Escolher o ano"></div>
+        </div>
+        <dl class="stats-grid" id="impact-stats" aria-live="polite"></dl>
       </div>
     </section>
 
-    <!-- PARCEIROS / ALINHAMENTO -->
-    <section class="section" id="parceiros">
+    <!-- OLIMPÍADAS E EVENTOS -->
+    <section class="section section-alt" id="competicoes" aria-labelledby="competitions-heading">
       <div class="container">
-        <h2 class="section-title" id="partners-heading">Parceiros & Alinhamento</h2>
-        <p class="section-intro" id="partners-intro"></p>
-        <div class="tech-grid" id="partners-grid"></div>
-      </div>
-    </section>
-
-    <!-- LINHA DO TEMPO / PORTFÓLIO -->
-    <section class="section section-alt" id="portfolio">
-      <div class="container">
-        <h2 class="section-title" id="timeline-heading">Linha do tempo — Portfólio</h2>
-        <p class="section-intro" id="timeline-intro"></p>
-        <ol class="timeline" id="timeline-list"></ol>
-        <button class="timeline-expand" id="timeline-expand" aria-expanded="false" aria-controls="timeline-list"
-          aria-label="Ver linha do tempo completa">
-          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 9l6 6 6-6" />
-          </svg>
-        </button>
-      </div>
-    </section>
-
-    <!-- COMPETIÇÕES -->
-    <section class="section" id="competicoes">
-      <div class="container">
-        <h2 class="section-title" id="competitions-heading">Olimpíadas, competições e eventos</h2>
+        <h2 class="section-title" id="competitions-heading">Olimpíadas e eventos</h2>
         <p class="section-intro" id="competitions-intro"></p>
-        <div class="stats-years" id="competitions-years"></div>
-        <ul class="chip-grid" id="competitions-grid"></ul>
-        <p class="footnote" id="competitions-footnote"></p>
+        <ul class="logo-grid logo-grid-wide" id="competitions-grid"></ul>
       </div>
     </section>
 
-    <!-- IMPACTO EM NÚMEROS -->
-    <section class="section" id="impacto">
+    <!-- FERRAMENTAS -->
+    <section class="section" id="ferramentas" aria-labelledby="tech-heading">
       <div class="container">
-        <h2 class="section-title" id="impact-heading">Impacto em números</h2>
-        <p class="section-intro" id="impact-intro"></p>
-        <div class="impact-featured" id="impact-featured"></div>
-        <p class="stats-label" id="impact-stats-label"></p>
-        <div class="stats-years" id="impact-stats-years"></div>
-        <div class="stats-grid" id="impact-stats"></div>
+        <h2 class="section-title" id="tech-heading">Ferramentas</h2>
+        <p class="section-intro" id="tech-intro"></p>
+        <div class="tool-groups" id="tech-groups"></div>
       </div>
     </section>
 
-    <!-- PROJETOS MENTORADOS -->
-    <section class="section section-alt" id="mentorados">
+    <!-- PROJETOS DE ESTUDANTES -->
+    <section class="section section-alt" id="mentorados" aria-labelledby="mentored-heading">
       <div class="container">
-        <h2 class="section-title" id="mentored-heading">Projetos mentorados</h2>
+        <h2 class="section-title" id="mentored-heading">Projetos de estudantes</h2>
         <p class="section-intro" id="mentored-intro"></p>
-        <div class="cards-grid" id="mentored-grid"></div>
+        <ul class="logo-grid" id="mentored-grid"></ul>
       </div>
     </section>
 
-    <!-- EVENTOS -->
-    <section class="section" id="eventos" hidden>
+    <!-- EVENTOS (só aparece se houver evento cadastrado no painel) -->
+    <section class="section" id="eventos" aria-labelledby="events-heading" hidden>
       <div class="container">
-        <h2 class="section-title">Eventos</h2>
+        <h2 class="section-title" id="events-heading">Agenda</h2>
         <p class="section-intro">Palestras, workshops e apresentações.</p>
-        <div class="cards-grid" id="events-grid"></div>
+        <ul class="events-list" id="events-grid"></ul>
       </div>
     </section>
 
     <!-- CONTATO -->
-    <section class="section" id="contato">
+    <section class="section" id="contato" aria-labelledby="contact-heading">
       <div class="container contact-layout">
-        <div class="contact-intro-col">
-          <p class="contact-eyebrow">Vamos conversar?</p>
-          <h2 class="section-title" id="contact-heading">Contato</h2>
-          <p class="contact-lead">Responde em poucos passos — cai direto no e-mail.</p>
-          <ul class="contact-icons" id="contact-icons"></ul>
-          <p class="contact-location" id="contact-location"></p>
+        <div>
+          <h2 class="section-title" id="contact-heading">Vamos conversar?</h2>
+          <p class="section-intro">Escreva aqui ou use um dos canais abaixo. Respondo por e-mail.</p>
+          <ul class="social-list social-list-lg" id="contact-icons" aria-label="Canais de contato"></ul>
         </div>
 
-        <div class="contact-wizard">
-          <div class="wizard-progress-track">
-            <div class="wizard-progress-bar" id="wizard-progress-bar"></div>
+        <form class="card contact-form" id="contact-form" novalidate>
+          <div class="form-fields" id="contact-fields">
+            <div class="field">
+              <label for="contact-name">Seu nome</label>
+              <input type="text" id="contact-name" name="name" autocomplete="name" />
+              <p class="field-error" id="error-name" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="contact-email">Seu e-mail</label>
+              <input type="email" id="contact-email" name="email" autocomplete="email" placeholder="nome@email.com" />
+              <p class="field-error" id="error-email" role="alert"></p>
+            </div>
+            <div class="field field-full">
+              <label for="contact-subject">Assunto</label>
+              <input type="text" id="contact-subject" name="subject" placeholder="Ex.: robótica na minha escola" />
+              <p class="field-error" id="error-subject" role="alert"></p>
+            </div>
+            <div class="field field-full">
+              <label for="contact-message">Mensagem</label>
+              <textarea id="contact-message" name="message" rows="4"></textarea>
+              <p class="field-error" id="error-message" role="alert"></p>
+            </div>
+            <div class="field-full form-actions">
+              <p class="field-error" id="contact-form-error" role="alert"></p>
+              <button type="submit" class="btn btn-primary" id="contact-submit">Enviar mensagem</button>
+            </div>
           </div>
-
-          <form class="wizard-form" id="contact-form" novalidate>
-            <div class="wizard-viewport">
-              <div class="wizard-track" id="wizard-track">
-                <div class="wizard-step">
-                  <span class="wizard-step-count">1 de 4</span>
-                  <label for="contact-name">Qual é o seu nome?</label>
-                  <input type="text" id="contact-name" name="name" autocomplete="name" placeholder="Seu nome" />
-                  <p class="field-error" id="error-name" role="alert"></p>
-                </div>
-                <div class="wizard-step">
-                  <span class="wizard-step-count">2 de 4</span>
-                  <label for="contact-email">Qual é o seu e-mail?</label>
-                  <input type="email" id="contact-email" name="email" autocomplete="email" placeholder="seu@email.com" />
-                  <p class="field-error" id="error-email" role="alert"></p>
-                </div>
-                <div class="wizard-step">
-                  <span class="wizard-step-count">3 de 4</span>
-                  <label for="contact-subject">Sobre o que você quer falar?</label>
-                  <input type="text" id="contact-subject" name="subject" placeholder="Ex.: robótica na minha escola" />
-                  <p class="field-error" id="error-subject" role="alert"></p>
-                </div>
-                <div class="wizard-step">
-                  <span class="wizard-step-count">4 de 4</span>
-                  <label for="contact-message">Sua mensagem</label>
-                  <textarea id="contact-message" name="message" rows="4"
-                    placeholder="Conta um pouco mais..."></textarea>
-                  <p class="field-error" id="error-message" role="alert"></p>
-                </div>
-                <div class="wizard-step wizard-step-success">
-                  <svg class="wizard-success-icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                  <p class="wizard-success-title">Mensagem enviada!</p>
-                  <p class="wizard-success-text" id="wizard-success-text">Obrigado pelo contato — te respondo em breve.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="wizard-nav" id="wizard-nav">
-              <button type="button" class="wizard-nav-btn wizard-nav-back" id="wizard-back">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M15 18l-6-6 6-6" />
-                </svg>
-                Voltar
-              </button>
-              <div class="wizard-dots" id="wizard-dots"></div>
-              <button type="button" class="btn btn-primary wizard-nav-next" id="wizard-next">Próximo</button>
-            </div>
-          </form>
-        </div>
+          <div class="form-success" id="contact-success" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+            <p class="form-success-title" tabindex="-1" id="contact-success-title">Mensagem enviada</p>
+            <p>Obrigado pelo contato. Respondo em breve no seu e-mail.</p>
+          </div>
+        </form>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-grid">
-      <p id="footer-name">—</p>
+      <p id="footer-name">Rogerio H. Berlanda</p>
       <a href="admin.html" class="footer-admin-link" rel="nofollow" aria-label="Acesso restrito">•</a>
     </div>
   </footer>
+
+  <!-- Detalhe de um projeto: abre ao tocar em uma logo -->
+  <dialog class="detail" id="detail" aria-labelledby="detail-title">
+    <button type="button" class="icon-btn detail-close" id="detail-close" aria-label="Fechar">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+    <div class="detail-head">
+      <span id="detail-logo"></span>
+      <div>
+        <p class="detail-type" id="detail-type"></p>
+        <h3 id="detail-title"></h3>
+        <p class="detail-org" id="detail-org"></p>
+      </div>
+    </div>
+    <p class="detail-desc" id="detail-desc"></p>
+    <a class="btn btn-primary" id="detail-link" target="_blank" rel="noopener noreferrer">Visitar</a>
+  </dialog>
 
   <script type="module" src="js/main.js"></script>
 </body>

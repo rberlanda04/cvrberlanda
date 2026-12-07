@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48" role="img" aria-label="Q3 Orça">
+  <!-- O risco do "Q" é um check: ele é desenhado, dá um pulinho e recomeça. -->
+  <style>
+    .marca { transform-origin: 24px 24px; animation: pulo 3.6s ease-in-out infinite; }
+    .check { stroke-dasharray: 21; animation: check 3.6s ease-out infinite; }
+    @keyframes check { 0%, 16% { stroke-dashoffset: 21; opacity: 1; } 36%, 90% { stroke-dashoffset: 0; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes pulo { 0%, 34%, 52%, 100% { transform: scale(1); } 42% { transform: scale(1.1); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="48" height="48" rx="13" fill="#ff5a1f"/>
+  <g class="marca" fill="none" stroke="#fff" stroke-width="5">
+    <circle cx="20" cy="22.5" r="10"/>
+    <path class="check" d="M27.1 29.6 L30.8 33.3 L40.5 21.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
