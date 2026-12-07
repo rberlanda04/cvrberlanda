@@ -5,3 +5,13 @@ Thumbs.db
 .vercel
 
 .firebase/
+
+# segredos (auditoria 06/12/2026)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+segredos/
+client_secret*.json
+*-firebase-adminsdk-*.json
