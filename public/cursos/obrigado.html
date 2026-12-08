@@ -15,7 +15,7 @@
     <div class="caixa">
       <p class="sinal"><span class="ponto" aria-hidden="true"></span> inscrição recebida</p>
       <h1>Você está na lista.</h1>
-      <p id="obrigado-texto">Vamos avisar por e-mail quando a aula gratuita tiver data e quando a turma abrir.</p>
+      <p id="obrigado-texto">Vamos avisar por e-mail quando a aula de apresentação tiver data e quando a turma abrir.</p>
       <div class="acoes" style="margin-top: 2rem">
         <a class="botao" id="obrigado-grupo" target="_blank" rel="noopener" hidden>Entrar no grupo de avisos</a>
         <a class="botao botao-linha" href="/cursos/#cursos">Ver os cursos de novo</a>
@@ -37,7 +37,7 @@
     const curso = CONFIG.cursos.find((c) => c.id === id);
     if (curso) {
       document.getElementById("obrigado-texto").textContent =
-        `Anotamos seu interesse no curso “${curso.nome}”. Vamos avisar por e-mail quando a aula gratuita tiver data e quando a turma abrir.`;
+        `Anotamos seu interesse no curso “${curso.nome}”. Vamos avisar por e-mail quando a aula de apresentação tiver data e quando a turma abrir.`;
     }
     const grupo = document.getElementById("obrigado-grupo");
     if (/^https:\/\//.test(CONFIG.whatsappGrupo)) {

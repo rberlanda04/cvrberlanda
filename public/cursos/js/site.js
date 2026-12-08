@@ -162,6 +162,15 @@ function montarProjetos() {
       a.target = "_blank";
       a.rel = "noopener";
     }
+    if (p.logo) {
+      const img = el("img", "projeto-logo");
+      img.src = p.logo;
+      img.alt = "";
+      img.width = 56;
+      img.height = 56;
+      img.loading = "lazy";
+      a.appendChild(img);
+    }
     a.append(el("span", "projeto-tipo", p.tipo), el("span", "projeto-nome", p.nome), el("span", "projeto-texto", p.texto));
     li.appendChild(a);
     lista.appendChild(li);
@@ -170,6 +179,13 @@ function montarProjetos() {
 
 function montarProfessor() {
   $("professor-nome").textContent = CONFIG.professor.nome;
+  if (CONFIG.professor.foto) {
+    const img = el("img");
+    img.src = CONFIG.professor.foto;
+    img.alt = `Avatar de ${CONFIG.professor.nome}`;
+    $("professor-selo").replaceChildren(img);
+    $("professor-selo").classList.add("professor-foto");
+  }
   $("professor-texto").textContent = CONFIG.professor.texto;
   const link = $("professor-link");
   const href = linkSeguro(CONFIG.professor.url);
@@ -208,7 +224,7 @@ function montarDuvidas() {
     ["Tem certificado?", r.certificado],
     ["Posso cancelar?", r.reembolso],
     ["O que eu preciso ter?", "Um computador com internet e navegador. Cada curso avisa, na primeira aula, o que instalar. Nada pago é obrigatório."],
-    ["Por que entrar na lista de espera?", "As turmas abrem conforme a procura por cada curso. Quem está na lista recebe o convite da aula gratuita e sabe primeiro quando a turma abre. A lista não é uma compra e você pode sair quando quiser."],
+    ["Por que entrar na lista de espera?", "As turmas abrem conforme a procura por cada curso. Quem está na lista recebe o convite da aula de apresentação e sabe primeiro quando a turma abre. A lista não é uma compra e você pode sair quando quiser."],
     ["Os aplicativos das aulas existem mesmo?", "Sim. Todos estão publicados e os endereços estão na seção de projetos. As aulas mostram como cada um resolve um problema real."],
   ];
   const lista = $("lista-duvidas");
@@ -342,7 +358,7 @@ function avisoDeConfiguracao() {
   if (!["localhost", "127.0.0.1"].includes(location.hostname)) return;
   const faltam = [];
   if (!temFirebase() && !temWhats()) faltam.push("destino das inscrições (firebase ou whatsappNumero)");
-  if (!CONFIG.aulaGratuita.data) faltam.push("data da aula gratuita");
+  if (!CONFIG.aulaGratuita.data) faltam.push("data da aula de apresentação");
   if (!CONFIG.respostas.preco) faltam.push("preço");
   if (!faltam.length) return;
   const aviso = el("div", "aviso-config", `Só você vê este aviso (localhost). Falta em js/config.js: ${faltam.join(" · ")}`);

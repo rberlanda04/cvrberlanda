@@ -176,16 +176,18 @@ export const CONFIG = {
 
   // --- Projetos reais usados nas aulas ---------------------------------
   projetos: [
-    { nome: "Izicode Edu", tipo: "educação", texto: "Robótica e cultura maker para escolas, com planos de aula por IA.", url: "https://izicode.com.br" },
-    { nome: "Q3 Orça", tipo: "serviços", texto: "Orçamentos para prestadores de serviço, com envio por WhatsApp e Pix.", url: "https://www.q3orca.com.br" },
-    { nome: "Beerlanda", tipo: "loja", texto: "Sabonetes, bálsamos e velas artesanais, com catálogo online.", url: "https://beerlanda.com.br" },
-    { nome: "WiW Speak", tipo: "acessibilidade", texto: "Tradutor de Libras com IA, nascido como projeto de alunos.", url: "https://freehands.com.br" },
-    { nome: "PixelMox", tipo: "educação", texto: "Pixel art para aprender pensamento computacional.", url: "https://pixelmox.web.app" },
-    { nome: "Gota de Nankin", tipo: "jogo", texto: "Jogo desenhado à mão que abre no celular, sem instalar.", url: "https://gota-de-nankin.web.app" },
-    { nome: "Elementar", tipo: "bem-estar", texto: "Respiração guiada pelos quatro elementos.", url: "https://mindelements-ba67e.web.app" },
+    { nome: "Izicode Edu", logo: "/assets/logos/izicode-animada.svg", tipo: "educação", texto: "Robótica e cultura maker para escolas, com planos de aula por IA.", url: "https://izicode.com.br" },
+    { nome: "Q3 Orça", logo: "/assets/logos/q3orca-animada.svg", tipo: "serviços", texto: "Orçamentos para prestadores de serviço, com envio por WhatsApp e Pix.", url: "https://www.q3orca.com.br" },
+    { nome: "Beerlanda", logo: "/assets/logos/beerlanda-voando.svg", tipo: "loja", texto: "Sabonetes, bálsamos e velas artesanais, com catálogo online.", url: "https://beerlanda.com.br" },
+    { nome: "6VIU", logo: "/assets/logos/6viu-simbolo.svg", tipo: "conteúdo com IA", texto: "Cortes verticais legendados das lives de jogos, publicados por agentes de IA com curadoria.", url: "https://6viu.com" },
+    { nome: "WiW Speak", logo: "/assets/logos/wiwspeak-animada.svg", tipo: "acessibilidade", texto: "Tradutor de Libras com IA, nascido como projeto de alunos.", url: "https://freehands.com.br" },
+    { nome: "PixelMox", logo: "/assets/logos/pixelmox-animada.svg", tipo: "educação", texto: "Pixel art para aprender pensamento computacional.", url: "https://pixelmox.web.app" },
+    { nome: "Gota de Nankin", logo: "/assets/logos/gotadenankin-animada.svg", tipo: "jogo", texto: "Jogo desenhado à mão que abre no celular, sem instalar.", url: "https://gota-de-nankin.web.app" },
+    { nome: "Elementar", logo: "/assets/logos/elementar-animada.svg", tipo: "bem-estar", texto: "Respiração guiada pelos quatro elementos.", url: "https://mindelements-ba67e.web.app" },
   ],
 
   professor: {
+    foto: "/assets/logos/logo.png",
     nome: "Rogério Berlanda",
     texto:
       "Professor há mais de 13 anos e desenvolvedor dos aplicativos que aparecem nas aulas. Trabalha com robótica, cultura maker e IA na educação, e orienta estudantes em olimpíadas científicas e projetos que viraram startup.",

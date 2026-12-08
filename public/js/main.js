@@ -515,37 +515,160 @@ function eventItem(evento) {
 }
 
 /* ---------------------------------------------------------
-   Contato: formulário de uma tela só, gravado no Firestore
-   (coleção "contactMessages"). Se a gravação falhar, abre o e-mail.
+   Contato em etapas: quem é você → assunto → mensagem → nome e e-mail.
+   Cada etapa aparece quando a anterior é respondida. Grava no Firestore
+   (coleção "contactMessages"); o perfil vai no começo do assunto, ex.:
+   "[Escola] Robótica e cultura maker". Se a gravação falhar, abre o e-mail.
    --------------------------------------------------------- */
+const PERFIS_CONTATO = [
+  {
+    id: "escola", nome: "Escola ou gestão", icone: "🏫",
+    assuntos: ["Robótica e cultura maker", "Formação de professores", "Plataforma Izicode Edu", "Palestra ou oficina"],
+    dica: "Conte o tamanho da escola, as séries e o que vocês já têm (laboratório, kits, computadores).",
+  },
+  {
+    id: "professor", nome: "Professor(a)", icone: "🍎",
+    assuntos: ["Ideias para minhas aulas", "Formação em tecnologia", "Plataforma Izicode Edu", "Parceria em projeto"],
+    dica: "Conte a disciplina, a série e o que você gostaria de fazer com a turma.",
+  },
+  {
+    id: "empresa", nome: "Empresa ou recrutador(a)", icone: "💼",
+    assuntos: ["Vaga ou oportunidade", "Projeto sob medida", "Inteligência artificial no negócio", "Palestra ou treinamento"],
+    dica: "Conte o desafio, o prazo e, se for vaga, o modelo de trabalho.",
+  },
+  {
+    id: "ideia", nome: "Tenho uma ideia de app", icone: "💡",
+    assuntos: ["Criar um aplicativo ou site", "Automatizar com IA", "Tirar uma ideia do papel", "Opinião sobre um projeto"],
+    dica: "Conte o problema que a ideia resolve e para quem. Não precisa de nada técnico.",
+  },
+  {
+    id: "aluno", nome: "Quero aprender", icone: "🎓",
+    assuntos: ["Qual curso fazer", "Turmas e horários", "Mentoria", "Dúvida sobre programação"],
+    dica: "As aulas são ao vivo, online, às quintas das 19h30 às 21h.",
+    link: { href: "/cursos/", texto: "Ver os cursos" },
+  },
+  { id: "outro", nome: "Outro", icone: "👋", assuntos: [], dica: "" },
+];
+const ASSUNTO_LIVRE = "Outro assunto";
+
 function setupContactForm(data) {
   setText("contact-heading", data.contact.heading);
   const form = byId("contact-form");
   const enviar = byId("contact-submit");
   const erroGeral = byId("contact-form-error");
   const destinatario = data.profile.emails?.[0]?.address || "";
+  const etapas = ["etapa-perfil", "etapa-assunto", "etapa-mensagem", "etapa-contato"].map(byId);
+  const trilha = [...document.querySelectorAll(".etapas-trilha li")];
+  const assuntoLivre = byId("contact-subject");
+  const mensagem = byId("contact-message");
+  let perfil = null;
+  let assunto = "";
 
+  const campoAssunto = {
+    input: assuntoLivre, erro: byId("error-subject"),
+    ok: (v) => assunto !== ASSUNTO_LIVRE || v.length >= 3, msg: "Diga o assunto em poucas palavras.",
+  };
   const campos = [
+    campoAssunto,
+    { input: mensagem, erro: byId("error-message"), ok: (v) => v.length >= 10, msg: "Escreva pelo menos 10 caracteres." },
     { input: byId("contact-name"), erro: byId("error-name"), ok: (v) => v.length >= 2, msg: "Digite seu nome." },
     {
-      input: byId("contact-email"),
-      erro: byId("error-email"),
-      ok: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
-      msg: "Digite um e-mail válido, como nome@email.com.",
+      input: byId("contact-email"), erro: byId("error-email"),
+      ok: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), msg: "Digite um e-mail válido, como nome@email.com.",
     },
-    { input: byId("contact-subject"), erro: byId("error-subject"), ok: (v) => v.length >= 3, msg: "Diga o assunto em poucas palavras." },
-    { input: byId("contact-message"), erro: byId("error-message"), ok: (v) => v.length >= 10, msg: "Escreva pelo menos 10 caracteres." },
   ];
-
   const marcar = (campo, comErro) => {
     campo.erro.textContent = comErro ? campo.msg : "";
     campo.input.setAttribute("aria-invalid", String(comErro));
   };
   campos.forEach((campo) => campo.input.addEventListener("input", () => marcar(campo, false)));
 
+  // Mostra até a etapa n (0 a 3) e marca a trilha.
+  const mostrarAte = (n) => {
+    etapas.forEach((etapa, i) => {
+      if (i <= n && etapa.hidden) {
+        etapa.hidden = false;
+        etapa.classList.add("chegando");
+      }
+    });
+    trilha.forEach((li, i) => {
+      li.classList.toggle("feita", i < n);
+      li.classList.toggle("ativa", i === n);
+    });
+  };
+
+  const grupoDeEscolhas = (alvo, nome, opcoes, aoEscolher) => {
+    alvo.replaceChildren();
+    opcoes.forEach((opcao) => {
+      const rotulo = document.createElement("label");
+      rotulo.className = "escolha";
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = nome;
+      radio.value = opcao.valor;
+      radio.addEventListener("change", () => aoEscolher(opcao.valor));
+      rotulo.append(radio);
+      if (opcao.icone) {
+        const ic = document.createElement("span");
+        ic.className = "escolha-icone";
+        ic.setAttribute("aria-hidden", "true");
+        ic.textContent = opcao.icone;
+        rotulo.append(ic);
+      }
+      rotulo.append(document.createTextNode(opcao.texto));
+      alvo.append(rotulo);
+    });
+  };
+
+  const escolherAssunto = (valor) => {
+    assunto = valor;
+    const livre = valor === ASSUNTO_LIVRE;
+    byId("campo-assunto-livre").hidden = !livre;
+    marcar(campoAssunto, false);
+    mensagem.placeholder = perfil.dica || "Escreva aqui o que você precisa.";
+    const jaVisivel = !etapas[2].hidden;
+    mostrarAte(Math.max(2, etapas[3].hidden ? 2 : 3));
+    if (livre) assuntoLivre.focus();
+    else if (!jaVisivel) mensagem.focus({ preventScroll: true });
+  };
+
+  const escolherPerfil = (id) => {
+    perfil = PERFIS_CONTATO.find((p) => p.id === id);
+    assunto = "";
+    const opcoes = [...perfil.assuntos, ASSUNTO_LIVRE].map((a) => ({ valor: a, texto: a }));
+    grupoDeEscolhas(byId("contact-assuntos"), "assunto", opcoes, escolherAssunto);
+    byId("campo-assunto-livre").hidden = true;
+    const dica = byId("contact-dica");
+    dica.replaceChildren();
+    if (perfil.link) {
+      dica.append(document.createTextNode(`${perfil.dica} `));
+      const a = document.createElement("a");
+      a.href = perfil.link.href;
+      a.textContent = perfil.link.texto;
+      dica.append(a);
+    }
+    dica.hidden = !perfil.link;
+    if (perfil.id === "outro") {
+      byId("contact-assuntos").querySelector("input").checked = true;
+      escolherAssunto(ASSUNTO_LIVRE);
+    } else {
+      mostrarAte(1);
+    }
+  };
+
+  grupoDeEscolhas(
+    byId("contact-perfis"), "perfil",
+    PERFIS_CONTATO.map((p) => ({ valor: p.id, texto: p.nome, icone: p.icone })),
+    escolherPerfil
+  );
+  mensagem.addEventListener("input", () => {
+    if (mensagem.value.trim().length >= 3 && etapas[3].hidden) mostrarAte(3);
+  });
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     erroGeral.textContent = "";
+    if (!perfil || !assunto) return;
     const invalidos = campos.filter((campo) => {
       const invalido = !campo.ok(campo.input.value.trim());
       marcar(campo, invalido);
@@ -556,7 +679,8 @@ function setupContactForm(data) {
       return;
     }
 
-    const [name, email, subject, message] = campos.map((campo) => campo.input.value.trim());
+    const [livre, message, name, email] = campos.map((campo) => campo.input.value.trim());
+    const subject = `[${perfil.nome}] ${assunto === ASSUNTO_LIVRE ? livre : assunto}`.slice(0, 280);
     enviar.disabled = true;
     enviar.textContent = "Enviando…";
     try {
@@ -604,6 +728,29 @@ function trackVisit() {
 /* ---------------------------------------------------------
    Cursos: a ponte entre o currículo e o portal de aulas
    --------------------------------------------------------- */
+// Ícones de traço simples, um por curso (sem imagem externa).
+const ICONES_CURSO = {
+  "primeiro-site": [["circle", { cx: 12, cy: 12, r: 9.5 }], ["path", { d: "M2.5 12h19M12 2.5c2.6 2.8 3.8 6 3.8 9.5s-1.2 6.7-3.8 9.5c-2.6-2.8-3.8-6-3.8-9.5s1.2-6.7 3.8-9.5z" }]],
+  "ia-educadores": [["path", { d: "M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z" }], ["path", { d: "M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" }]],
+  react: [["path", { d: "M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15" }]],
+  firebase: [["ellipse", { cx: 12, cy: 5.5, rx: 7.5, ry: 2.8 }], ["path", { d: "M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8" }]],
+  "ia-visao": [["path", { d: "M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" }], ["circle", { cx: 12, cy: 12, r: 3 }]],
+};
+function iconeCurso(id) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  (ICONES_CURSO[id] || ICONES_CURSO.react).forEach(([tag, attrs]) => {
+    const forma = document.createElementNS(ns, tag);
+    Object.entries(attrs).forEach(([k, v]) => forma.setAttribute(k, v));
+    svg.appendChild(forma);
+  });
+  const caixa = el("span", "passo-icone");
+  caixa.appendChild(svg);
+  return caixa;
+}
+
 function renderCourses(data) {
   const c = data.courses;
   const secao = byId("cursos");
@@ -627,7 +774,7 @@ function renderCourses(data) {
     const li = el("li");
     const a = el("a", "passo");
     a.href = destino(`&curso=${encodeURIComponent(item.id)}`);
-    a.append(el("span", "passo-num", String(i + 1).padStart(2, "0")), el("span", "passo-titulo", item.title), el("span", "passo-texto", item.text));
+    a.append(iconeCurso(item.id), el("span", "passo-num", `Curso ${i + 1}`), el("span", "passo-titulo", item.title), el("span", "passo-texto", item.text));
     li.appendChild(a);
     lista.appendChild(li);
   });

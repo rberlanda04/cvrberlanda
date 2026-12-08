@@ -155,6 +155,7 @@ h3 { font: 800 1.15rem/1.25 var(--f-texto); letter-spacing: -0.01em; }
 .projetos { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; margin-top: 2.2rem; }
 .projeto { display: block; height: 100%; padding: 1.2rem 1.2rem 1.3rem; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--fundo); text-decoration: none; transition: border-color 0.18s ease, transform 0.18s ease; }
 .projeto:hover { border-color: var(--verde-vivo); transform: translateY(-3px); }
+.projeto-logo { width: 56px; height: 56px; margin-bottom: 0.9rem; object-fit: contain; }
 .projeto-tipo { font: 600 0.72rem/1 var(--f-codigo); color: var(--verde); }
 .projeto-nome { display: flex; align-items: center; gap: 0.4rem; margin: 0.55rem 0 0.3rem; font-size: 1.2rem; font-weight: 800; letter-spacing: -0.01em; }
 .projeto-nome::after { content: "↗"; color: var(--verde); }
@@ -165,6 +166,11 @@ h3 { font: 800 1.15rem/1.25 var(--f-texto); letter-spacing: -0.01em; }
 .professor-selo { display: grid; place-content: center; text-align: center; width: clamp(150px, 20vw, 200px); aspect-ratio: 1; border-radius: 50%; background: var(--fundo); border: 1.5px solid var(--tinta); box-shadow: 8px 8px 0 var(--verde-claro); }
 .professor-selo span { font-size: clamp(2.6rem, 6vw, 3.8rem); font-weight: 800; line-height: 1; color: var(--verde); }
 .professor-selo small { font: 600 0.7rem/1.3 var(--f-codigo); max-width: 9ch; margin: 0.4rem auto 0; }
+.professor-foto { display: block; overflow: hidden; width: clamp(170px, 22vw, 240px); background:
+    linear-gradient(rgba(30, 107, 70, 0.1) 1px, transparent 1px) 0 0 / 18px 18px,
+    linear-gradient(90deg, rgba(30, 107, 70, 0.1) 1px, transparent 1px) 0 0 / 18px 18px,
+    var(--verde-claro); }
+.professor-foto img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; padding-top: 8%; image-rendering: pixelated; }
 .link-seta { display: inline-block; margin-top: 1.2rem; font-weight: 700; color: var(--verde); }
 .link-seta::after { content: " →"; }
 
