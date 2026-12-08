@@ -547,6 +547,11 @@ const PERFIS_CONTATO = [
     dica: "As aulas são ao vivo, online, às quintas das 19h30 às 21h.",
     link: { href: "/cursos/", texto: "Ver os cursos" },
   },
+  {
+    id: "ex-aluno", nome: "Já fui aluno(a)", icone: "🎒",
+    assuntos: ["Matar a saudade", "Contar o que estou fazendo", "Pedir uma carta de recomendação", "Ajuda com um projeto"],
+    dica: "Conte de qual escola e de que ano você é, e o que anda fazendo.",
+  },
   { id: "outro", nome: "Outro", icone: "👋", assuntos: [], dica: "" },
 ];
 const ASSUNTO_LIVRE = "Outro assunto";
